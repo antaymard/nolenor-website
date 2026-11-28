@@ -326,13 +326,13 @@ const modes = ["off", "on"] as const;
     0% {
       box-shadow:
         0 12px 32px -8px rgb(3 32 61 / 0.35),
-        0 0 0 0 rgb(124 58 237 / 0.45);
+        0 0 0 0 rgb(99 156 197 / 0.45);
     }
     70%,
     100% {
       box-shadow:
         0 12px 32px -8px rgb(3 32 61 / 0.35),
-        0 0 0 14px rgb(124 58 237 / 0);
+        0 0 0 14px rgb(99 156 197 / 0);
     }
   }
 
@@ -405,7 +405,7 @@ const modes = ["off", "on"] as const;
   }
 
   [data-state="on"] .switch__track {
-    background: #7c3aed;
+    background: var(--color-ink);
   }
 
   [data-state="on"] .switch__thumb {
@@ -498,8 +498,8 @@ const modes = ["off", "on"] as const;
   }
 
   .ai__text[data-for="on"] .ai__steps li::before {
-    background: #ede9fe;
-    color: #6d28d9;
+    background: var(--color-stone-soft);
+    color: var(--color-ink);
   }
 
   .ai__note {
@@ -513,11 +513,11 @@ const modes = ["off", "on"] as const;
     transition: box-shadow 380ms var(--ease-out);
   }
 
-  /* With the AI on, the window takes Nolë's violet outline (NoleNodeLayer). */
+  /* With the AI on, the window takes a stone-blue halo (the app's own is violet). */
   [data-state="on"] .ai__window {
     box-shadow:
-      0 0 0 2px rgb(124 58 237 / 0.55),
-      0 12px 36px -12px rgb(124 58 237 / 0.45);
+      0 0 0 2px rgb(99 156 197 / 0.55),
+      0 12px 36px -12px rgb(99 156 197 / 0.45);
   }
 
   .ai__window-head {
