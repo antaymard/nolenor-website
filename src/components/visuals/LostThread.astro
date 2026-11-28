@@ -111,7 +111,7 @@ const { conversations, hidden } = copy;
   <div class="lt-body">
     <aside class="lt-sidebar">
       <div class="lt-search">
-        <Icon name="lucide:search" class="lt-searchicon" />
+        <Icon name="tabler:search" class="lt-searchicon" />
         <span class="lt-query">{copy.query}</span>
       </div>
       <span class="lt-empty">{copy.empty}</span>
@@ -130,7 +130,7 @@ const { conversations, hidden } = copy;
 
       <!-- Cursor and the thought attached to it move as one element. -->
       <span class="lt-pointer" data-lt-pointer>
-        <Icon name="lucide:mouse-pointer-2" class="lt-cursoricon" />
+        <Icon name="tabler:pointer" class="lt-cursoricon" />
         <span class="lt-note">{copy.note}</span>
       </span>
     </aside>
@@ -162,7 +162,7 @@ const { conversations, hidden } = copy;
 
         <!-- What the chat produced: a real document, in a chat. -->
         <div class="lt-file">
-          <Icon name="lucide:file-text" class="lt-fileicon" />
+          <Icon name="tabler:file-text" class="lt-fileicon" />
           <span class="lt-filetext">
             <span class="lt-filename">{copy.file}</span>
             <span class="lt-filemeta">{copy.fileMeta}</span>
@@ -285,7 +285,7 @@ const { conversations, hidden } = copy;
     width: calc(3.4 * var(--u));
     height: calc(3.4 * var(--u));
     color: var(--foreground);
-    filter: drop-shadow(0 2px 4px rgba(47, 54, 83, 0.35));
+    filter: drop-shadow(0 2px 4px rgba(3, 32, 61, 0.35));
   }
 
   /* Trails the cursor over the archive: it is the reader's thought, not
@@ -302,7 +302,7 @@ const { conversations, hidden } = copy;
     font-style: italic;
     font-size: calc(2.1 * var(--u));
     white-space: nowrap;
-    box-shadow: 0 10px 26px -14px rgba(47, 54, 83, 0.7);
+    box-shadow: 0 10px 26px -14px rgba(3, 32, 61, 0.7);
   }
 
   /* --- the conversation, out of focus ----------------------------- */
@@ -420,7 +420,7 @@ const { conversations, hidden } = copy;
     border: 1px solid var(--border);
     border-radius: calc(2.4 * var(--u));
     background: var(--surface);
-    box-shadow: 0 10px 26px -18px rgba(47, 54, 83, 0.6);
+    box-shadow: 0 10px 26px -18px rgba(3, 32, 61, 0.6);
     /* Softer than the text around it, still not quite in reach. */
     opacity: 0.82;
     filter: blur(calc(0.07 * var(--u)));

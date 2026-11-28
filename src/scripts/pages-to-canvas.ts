@@ -145,7 +145,7 @@ function setup(root: HTMLElement) {
     place(el.search, lerpR({ x: 8, y: 46, w: 224, h: 28 }, { x: 10, y: 62, w: 184, h: 36 }, p));
     Object.assign(el.search.style, {
       borderRadius: `${lerp(4, 8, p)}px`,
-      borderColor: `rgba(15,23,42,${0.1 * p})`,
+      borderColor: `rgba(3,32,61,${0.1 * p})`,
       background: `rgba(255,255,255,${0.7 * p})`,
       paddingLeft: `${lerp(8, 10, p)}px`,
       color: mix([55, 53, 47], [100, 116, 139], p),
@@ -176,7 +176,7 @@ function setup(root: HTMLElement) {
         height: `${lerp(28, 30, p)}px`,
         borderRadius: `${lerp(4, 8, p)}px`,
         background: r.active ? mix([235, 235, 234], [255, 255, 255], p) : "transparent",
-        boxShadow: r.active ? `0 1px 2px rgba(15,23,42,${0.1 * p})` : "none",
+        boxShadow: r.active ? `0 1px 2px rgba(3,32,61,${0.1 * p})` : "none",
         color: mix([55, 53, 47], [51, 65, 85], p),
       });
       node.querySelector<HTMLElement>('[data-el="chev"]')!.style.transform = `rotate(${r.open ? (r.active ? -90 * p : 0) : -90}deg)`;
@@ -188,7 +188,7 @@ function setup(root: HTMLElement) {
     const frameStyle = (node: HTMLElement, r: R) => {
       place(node, r);
       node.style.borderRadius = `${16 * split}px`;
-      node.style.borderColor = `rgba(226,232,240,${split})`;
+      node.style.borderColor = `rgba(220,229,238,${split})`;
     };
     frameStyle(el.canvas, lerpR(MAIN, CANVAS, split));
     frameStyle(el.dock, lerpR(MAIN, DOCK, split));
@@ -215,8 +215,8 @@ function setup(root: HTMLElement) {
     Object.assign(el.crumb.style, {
       borderRadius: `${lerp(0, 12, c)}px`,
       background: `rgba(255,255,255,${c})`,
-      boxShadow: `0 1px 6px rgba(15,23,42,${0.12 * c})`,
-      borderColor: `rgba(226,232,240,${c})`,
+      boxShadow: `0 1px 6px rgba(3,32,61,${0.12 * c})`,
+      borderColor: `rgba(220,229,238,${c})`,
       paddingLeft: `${lerp(0, 12, c)}px`,
       fontSize: `${lerp(14, 13, c)}px`,
       color: mix([145, 145, 142], [100, 116, 139], c),
@@ -236,8 +236,8 @@ function setup(root: HTMLElement) {
       Object.assign(box.style, {
         borderRadius: `${lerp(3, 12, n)}px`,
         background: `rgba(255,255,255,${n})`,
-        borderColor: `rgba(226,232,240,${n})`,
-        boxShadow: `0 ${4 * n}px ${16 * n}px rgba(15,23,42,${0.1 * n})`,
+        borderColor: `rgba(220,229,238,${n})`,
+        boxShadow: `0 ${4 * n}px ${16 * n}px rgba(3,32,61,${0.1 * n})`,
       });
       const face = (img: HTMLImageElement, native: R, opacity: number) => {
         img.style.opacity = `${opacity}`;

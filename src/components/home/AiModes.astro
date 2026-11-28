@@ -70,7 +70,7 @@ const modes = ["off", "on"] as const;
   <div class="wrap ai__layout ai__layout--wide">
     <div class="node ai__window">
       <div class="ai__window-head">
-        <Icon name="lucide:layout-dashboard" />
+        <Icon name="tabler:layout-dashboard" />
         {copy.window}
       </div>
       <div class="ai__screens media">
@@ -199,14 +199,14 @@ const modes = ["off", "on"] as const;
 </script>
 
 <style>
-  /* A change of ground mid-page: the brand's indigo, very light, with its
-     dots, edge to edge. */
+  /* A change of ground mid-page: stone blue, very light, with its dots,
+     edge to edge. */
   .ai {
     padding-block: var(--section-gap) var(--section-gap);
-    background-color: #eef0f7;
-    background-image: radial-gradient(rgb(80 87 133 / 0.22) 1.1px, transparent 1.3px);
+    background-color: var(--color-stone-wash);
+    background-image: radial-gradient(rgb(3 32 61 / 0.14) 1.1px, transparent 1.3px);
     background-size: 20px 20px;
-    border-block: 1px solid #dfe2ef;
+    border-block: 1px solid #dce5ee;
   }
 
   .ai__intro {
@@ -225,7 +225,7 @@ const modes = ["off", "on"] as const;
     margin: 0 2px;
     font-size: inherit;
     line-height: inherit;
-    color: #2563eb;
+    color: var(--color-signal);
   }
 
   .ai__lede {
@@ -299,8 +299,8 @@ const modes = ["off", "on"] as const;
     padding: 6px 18px 6px 8px;
     border-radius: 16px;
     box-shadow:
-      0 12px 32px -8px rgb(15 23 42 / 0.35),
-      0 1px 2px rgb(15 23 42 / 0.08);
+      0 12px 32px -8px rgb(3 32 61 / 0.35),
+      0 1px 2px rgb(3 32 61 / 0.08);
   }
 
 
@@ -312,14 +312,14 @@ const modes = ["off", "on"] as const;
   @keyframes ai-attract {
     0% {
       box-shadow:
-        0 12px 32px -8px rgb(15 23 42 / 0.35),
-        0 0 0 0 rgb(124 58 237 / 0.45);
+        0 12px 32px -8px rgb(3 32 61 / 0.35),
+        0 0 0 0 rgb(235 47 51 / 0.45);
     }
     70%,
     100% {
       box-shadow:
-        0 12px 32px -8px rgb(15 23 42 / 0.35),
-        0 0 0 14px rgb(124 58 237 / 0);
+        0 12px 32px -8px rgb(3 32 61 / 0.35),
+        0 0 0 14px rgb(235 47 51 / 0);
     }
   }
 
@@ -345,7 +345,7 @@ const modes = ["off", "on"] as const;
   .ai__switch-hint {
     font-size: 12px;
     font-weight: 600;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .ai__switch-state > span,
@@ -375,7 +375,7 @@ const modes = ["off", "on"] as const;
     width: 64px;
     height: 36px;
     border-radius: 999px;
-    background: #cbd5e1;
+    background: #c3d3e2;
     transition: background-color 380ms var(--ease-out);
   }
 
@@ -387,12 +387,12 @@ const modes = ["off", "on"] as const;
     height: 28px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 1px 3px rgb(15 23 42 / 0.25);
+    box-shadow: 0 1px 3px rgb(3 32 61 / 0.25);
     transition: transform 380ms var(--ease-out);
   }
 
   [data-state="on"] .switch__track {
-    background: #7c3aed;
+    background: var(--color-signal);
   }
 
   [data-state="on"] .switch__thumb {
@@ -448,7 +448,7 @@ const modes = ["off", "on"] as const;
   }
 
   .ai__text[data-for="on"] .ai__title {
-    color: #6d28d9;
+    color: var(--color-signal-strong);
   }
 
   /* The steps, numbered like the clip plays them. */
@@ -465,7 +465,7 @@ const modes = ["off", "on"] as const;
     grid-template-columns: 26px 1fr;
     align-items: baseline;
     padding-block: 7px;
-    border-top: 1px solid #eef2f6;
+    border-top: 1px solid #e6edf4;
     font-size: 16px;
     line-height: 1.45;
   }
@@ -478,21 +478,21 @@ const modes = ["off", "on"] as const;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #f1f5f9;
+    background: #eaf1f7;
     font-size: 12px;
     font-weight: 800;
-    color: #475569;
+    color: #3b5068;
   }
 
   .ai__text[data-for="on"] .ai__steps li::before {
-    background: #ede9fe;
-    color: #6d28d9;
+    background: var(--color-signal-soft);
+    color: var(--color-signal-strong);
   }
 
   .ai__note {
     margin-top: var(--space-sm);
     font-size: 14px;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .ai__window {
@@ -503,8 +503,8 @@ const modes = ["off", "on"] as const;
   /* With the AI on, the window takes Nolë's violet outline (NoleNodeLayer). */
   [data-state="on"] .ai__window {
     box-shadow:
-      0 0 0 2px rgb(124 58 237 / 0.55),
-      0 12px 36px -12px rgb(124 58 237 / 0.45);
+      0 0 0 2px rgb(235 47 51 / 0.55),
+      0 12px 36px -12px rgb(235 47 51 / 0.45);
   }
 
   .ai__window-head {
@@ -513,10 +513,10 @@ const modes = ["off", "on"] as const;
     gap: 8px;
     height: 42px;
     padding: 0 14px;
-    border-bottom: 1px solid #eef2f6;
+    border-bottom: 1px solid #e6edf4;
     font-size: 14px;
     font-weight: 700;
-    color: #475569;
+    color: #3b5068;
   }
 
   .ai__window-head svg {

@@ -25,11 +25,11 @@ export interface FeatureStep {
 // differ. Each language lists its bullets in the same order as `icons`.
 const shared = [
   {
-    icons: ["lucide:layout-grid", "lucide:move", "lucide:search"],
+    icons: ["tabler:layout-grid", "tabler:arrows-move", "tabler:search"],
     media: { id: "feature-canvas-nodes", src: addNodesVid },
   },
   {
-    icons: ["lucide:eye", "lucide:at-sign", "lucide:sparkles"],
+    icons: ["tabler:eye", "tabler:at", "tabler:sparkles"],
     media: { id: "feature-nole-agent", src: addAttachmentsVid },
   },
 ] as const;
@@ -69,14 +69,14 @@ const text: Record<Lang, StepText[]> = {
     //   subtitle: "Live apps, generated on your canvas",
     //   bullets: [
     //     {
-    //       icon: "lucide:sparkles",
+    //       icon: "tabler:sparkles",
     //       text: "Interactive apps, wired to your own data",
     //     },
     //     {
-    //       icon: "lucide:wrench",
+    //       icon: "tabler:tool",
     //       text: "Self-healing errors caught and fixed, visibly",
     //     },
-    //     { icon: "lucide:chart-line", text: "Built-in charting, no setup" },
+    //     { icon: "tabler:chart-line", text: "Built-in charting, no setup" },
     //   ],
     //   media: {
     //     id: "feature-mini-apps",

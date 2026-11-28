@@ -48,15 +48,15 @@ export const EDGES = [
 /** The sidebar: rows with a `b` slide to their place in the canvas tree; the others fold away. */
 export type Row = { label: string; icon: string; depth: number; a: number; b: number | null; tile?: string; active?: boolean; open?: boolean };
 export const ROWS: Row[] = [
-  { label: "Home", icon: "lucide:house", depth: 0, a: 74, b: null },
-  { label: "Inbox", icon: "lucide:inbox", depth: 0, a: 102, b: null },
-  { label: "Workstreams", icon: "lucide:table", depth: 0, a: 158, b: null },
-  { label: "Clients", icon: "lucide:file-text", depth: 0, a: 214, b: 134, tile: "#0ea5e9", open: true },
-  { label: "Halden Logistics", icon: "lucide:file-text", depth: 1, a: 242, b: 166, tile: "#f97316", open: true },
-  { label: PAGE, icon: "lucide:file-text", depth: 2, a: 270, b: 198, tile: "#14b8a6", active: true, open: true },
-  { label: "Kestrel Retail", icon: "lucide:file-text", depth: 1, a: 382, b: 230, tile: "#ec4899" },
-  { label: "Arbor Health", icon: "lucide:file-text", depth: 1, a: 410, b: null },
-  { label: "Internal", icon: "lucide:file-text", depth: 0, a: 438, b: 262, tile: "#a855f7" },
+  { label: "Home", icon: "tabler:home", depth: 0, a: 74, b: null },
+  { label: "Inbox", icon: "tabler:inbox", depth: 0, a: 102, b: null },
+  { label: "Workstreams", icon: "tabler:table", depth: 0, a: 158, b: null },
+  { label: "Clients", icon: "tabler:file-text", depth: 0, a: 214, b: 134, tile: "#0ea5e9", open: true },
+  { label: "Halden Logistics", icon: "tabler:file-text", depth: 1, a: 242, b: 166, tile: "#f97316", open: true },
+  { label: PAGE, icon: "tabler:file-text", depth: 2, a: 270, b: 198, tile: "#14b8a6", active: true, open: true },
+  { label: "Kestrel Retail", icon: "tabler:file-text", depth: 1, a: 382, b: 230, tile: "#ec4899" },
+  { label: "Arbor Health", icon: "tabler:file-text", depth: 1, a: 410, b: null },
+  { label: "Internal", icon: "tabler:file-text", depth: 0, a: 438, b: 262, tile: "#a855f7" },
 ];
 
 // ── Timing helpers ──────────────────────────────────────────────────────

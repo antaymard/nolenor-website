@@ -85,7 +85,7 @@ const steps: Step[] = timing.map((t, i) => ({ ...t, text: copy.steps[i] }));
     <div class="chat-topbar">
       <span class="chat-dot"></span>
       <span class="chat-tab">{copy.tab}</span>
-      <Icon name="lucide:plus" class="chat-topicon" />
+      <Icon name="tabler:plus" class="chat-topicon" />
     </div>
 
     <div class="chat-thread">
@@ -99,7 +99,7 @@ const steps: Step[] = timing.map((t, i) => ({ ...t, text: copy.steps[i] }));
             <div>
               <div class="hw-step" data-alert={step.alert ? "true" : undefined}>
                 <Icon
-                  name={step.alert ? "lucide:triangle-alert" : "lucide:loader-circle"}
+                  name={step.alert ? "tabler:alert-triangle" : "tabler:loader-2"}
                   class="hw-icon"
                 />
                 <span>{step.text}</span>
@@ -111,11 +111,11 @@ const steps: Step[] = timing.map((t, i) => ({ ...t, text: copy.steps[i] }));
     </div>
 
     <div class="chat-input">
-      <Icon name="lucide:paperclip" class="chat-icon" />
+      <Icon name="tabler:paperclip" class="chat-icon" />
       <div class="chat-field">
         <span class="chat-placeholder">{copy.placeholder}</span>
       </div>
-      <span class="chat-send"><Icon name="lucide:arrow-up" class="chat-sendicon" /></span>
+      <span class="chat-send"><Icon name="tabler:arrow-up" class="chat-sendicon" /></span>
     </div>
   </div>
 </div>

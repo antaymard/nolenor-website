@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "@iconify-json/lucide": "^1.2.121",
+    "@iconify-json/tabler": "^1.2.47",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.1.6",
     "astro-icon": "^1.1.5",

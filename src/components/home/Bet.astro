@@ -149,7 +149,7 @@ const copy = { en, fr }[lang];
       <div class="node why__versions">
         <div class="why__versions-text">
           <h3>
-            <Icon name="lucide:history" />
+            <Icon name="tabler:history" />
             {copy.versions.title}
           </h3>
           <p>{copy.versions.body}</p>
@@ -157,12 +157,12 @@ const copy = { en, fr }[lang];
         <div class="vh" aria-hidden="true">
           <div class="vh__head">
             {copy.versions.head}
-            <span class="vh__restore"><Icon name="lucide:rotate-ccw" />{copy.versions.restore}</span>
+            <span class="vh__restore"><Icon name="tabler:rotate" />{copy.versions.restore}</span>
           </div>
           {
             copy.versions.rows.map(([who, what, when], i) => (
               <div class:list={["vh__row", i === 1 && "vh__row--on"]}>
-                <Icon name={who === "Nolë" ? "lucide:bot" : "lucide:user"} />
+                <Icon name={who === "Nolë" ? "tabler:robot" : "tabler:user"} />
                 <span>
                   <strong>{who}</strong> · {what}
                 </span>
@@ -228,7 +228,7 @@ const copy = { en, fr }[lang];
     margin: 0 2px;
     font-size: inherit;
     line-height: inherit;
-    color: #2563eb;
+    color: var(--color-signal);
   }
 
   .why__title {
@@ -261,7 +261,7 @@ const copy = { en, fr }[lang];
   .why__edges :global(path),
   .why__edges :global(polyline) {
     fill: none;
-    stroke: #94a3b8;
+    stroke: #8a9bb0;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -343,7 +343,7 @@ const copy = { en, fr }[lang];
     border: 2px solid #fff;
     border-radius: 50%;
     background: var(--color-accent);
-    box-shadow: 0 2px 6px rgb(15 23 42 / 0.2);
+    box-shadow: 0 2px 6px rgb(3 32 61 / 0.2);
     font-size: 13px;
     font-weight: 800;
     color: #fff;
@@ -376,11 +376,11 @@ const copy = { en, fr }[lang];
     gap: 10px;
     align-items: baseline;
     padding-block: 6px;
-    border-top: 1px solid #eef2f6;
+    border-top: 1px solid #e6edf4;
     font-size: 16px;
-    color: #64748b;
+    color: #5e7188;
     text-decoration: line-through;
-    text-decoration-color: rgb(239 68 68 / 0.7);
+    text-decoration-color: rgb(235 47 51 / 0.7);
     text-decoration-thickness: 2px;
   }
 
@@ -388,7 +388,7 @@ const copy = { en, fr }[lang];
     content: "×";
     flex-shrink: 0;
     font-weight: 800;
-    color: #ef4444;
+    color: var(--color-signal);
   }
 
   .why__versions {
@@ -400,7 +400,7 @@ const copy = { en, fr }[lang];
   .why__versions h3 :global(svg) {
     width: 18px;
     height: 18px;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .why__versions-text p {
@@ -413,9 +413,9 @@ const copy = { en, fr }[lang];
   /* The version history, as the app's window lists it. */
   .vh {
     overflow: hidden;
-    border: 1px solid oklch(0.929 0.013 255.508);
+    border: 1px solid #dce5ee;
     border-radius: 10px;
-    background: #fafafa;
+    background: #f6f8fb;
     font-size: 13px;
   }
 
@@ -424,7 +424,7 @@ const copy = { en, fr }[lang];
     align-items: center;
     justify-content: space-between;
     padding: 8px 12px;
-    border-bottom: 1px solid oklch(0.929 0.013 255.508);
+    border-bottom: 1px solid #dce5ee;
     font-weight: 700;
     color: var(--color-ink);
   }
@@ -434,11 +434,11 @@ const copy = { en, fr }[lang];
     align-items: center;
     gap: 4px;
     padding: 2px 8px;
-    border: 1px solid oklch(0.929 0.013 255.508);
+    border: 1px solid #dce5ee;
     border-radius: 6px;
     background: #fff;
     font-weight: 600;
-    color: #475569;
+    color: #3b5068;
   }
 
   .vh__restore :global(svg),
@@ -452,7 +452,7 @@ const copy = { en, fr }[lang];
     align-items: center;
     gap: 8px;
     padding: 7px 12px;
-    color: #475569;
+    color: #3b5068;
   }
 
   .vh__row strong {
@@ -462,11 +462,11 @@ const copy = { en, fr }[lang];
   .vh__row em {
     margin-left: auto;
     font-style: normal;
-    color: #94a3b8;
+    color: #8a9bb0;
   }
 
   .vh__row--on {
-    background: #eef2ff;
+    background: #eaf1f7;
   }
 
   .why__wide {

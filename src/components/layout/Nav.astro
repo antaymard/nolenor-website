@@ -76,8 +76,8 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
         data-label-close={t("nav.close")}
         data-menu-toggle
       >
-        <Icon name="lucide:menu" class="bar__menu-open" aria-hidden="true" />
-        <Icon name="lucide:x" class="bar__menu-close" aria-hidden="true" />
+        <Icon name="tabler:menu-2" class="bar__menu-open" aria-hidden="true" />
+        <Icon name="tabler:x" class="bar__menu-close" aria-hidden="true" />
       </button>
     </div>
   </div>
@@ -94,7 +94,7 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
       <a href={helpLink.href} class="sheet__link" data-menu-link>{helpLink.label}</a>
       <a href={APP_URL} class="sheet__link" data-menu-link>
         {t("nav.login")}
-        <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+        <Icon name="tabler:arrow-up-right" aria-hidden="true" />
       </a>
       <div class="sheet__foot">
         <span>{t("nav.language")}</span>
@@ -143,7 +143,7 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
     top: 0;
     z-index: var(--z-sticky-nav);
     background: #fff;
-    border-bottom: 1px solid oklch(0.929 0.013 255.508);
+    border-bottom: 1px solid #dce5ee;
   }
   .bar__inner {
     display: flex;
@@ -166,7 +166,7 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
     align-items: center;
     gap: var(--space-md);
     padding-left: var(--space-md);
-    border-left: 1px solid oklch(0.929 0.013 255.508);
+    border-left: 1px solid #dce5ee;
   }
 
   .nav-link {
@@ -229,7 +229,7 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
   }
 
   .bar__menu:active {
-    background: #f1f5f9;
+    background: #eaf1f7;
   }
 
   .bar__menu:focus-visible {
@@ -263,9 +263,9 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
     top: 100%;
     left: 0;
     right: 0;
-    border-bottom: 1px solid oklch(0.929 0.013 255.508);
+    border-bottom: 1px solid #dce5ee;
     background: #fff;
-    box-shadow: 0 24px 40px -24px rgb(15 23 42 / 0.35);
+    box-shadow: 0 24px 40px -24px rgb(3 32 61 / 0.35);
     animation: sheet-in var(--dur-short, 160ms) var(--ease-out, ease-out);
   }
 
@@ -284,7 +284,7 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
     align-items: center;
     justify-content: space-between;
     min-height: 52px;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #eaf1f7;
     font-size: 18px;
     font-weight: 700;
     color: var(--color-ink);
@@ -297,7 +297,7 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
   .sheet__link :global(svg) {
     width: 18px;
     height: 18px;
-    color: #94a3b8;
+    color: #8a9bb0;
   }
 
   .sheet__foot {
@@ -306,7 +306,7 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
     justify-content: space-between;
     min-height: 52px;
     font-size: 15px;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .sheet__lang {
@@ -314,7 +314,7 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
     align-items: center;
     min-height: 44px;
     padding: 0 14px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce5ee;
     border-radius: 999px;
     font-weight: 700;
     color: var(--color-ink);

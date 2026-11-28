@@ -27,7 +27,7 @@ const fr: typeof en = {
 const copy = { en, fr }[lang];
 
 /*
- * The hero is a corner of a canvas on lavender. The headline is a Title node,
+ * The hero is a corner of a canvas on stone blue. The headline is a Title node,
  * selected; beside it, the pitch and the
  * two ways in. Below, the window holds the pages-to-canvas slider.
  */
@@ -52,7 +52,7 @@ const copy = { en, fr }[lang];
       <div class="hero__actions">
         <a href={APP_SIGNUP_URL} class="btn" rel="noopener noreferrer">{copy.cta}</a>
         <a href={PUBLIC_CANVAS_URL} class="node link-node hero__second" rel="noopener noreferrer">
-          <Icon name="lucide:layout-grid" />{copy.second}<Icon name="lucide:arrow-up-right" class="hero__ext" />
+          <Icon name="tabler:layout-grid" />{copy.second}<Icon name="tabler:arrow-up-right" class="hero__ext" />
         </a>
       </div>
       <p class="hero__terms">{copy.terms}{copy.madeIn && <span class="hero__made"> · {copy.madeIn}</span>}</p>
@@ -121,20 +121,20 @@ const copy = { en, fr }[lang];
   .hero__edge :global(path),
   .hero__edge :global(polyline) {
     fill: none;
-    stroke: #64748b;
+    stroke: #5e7188;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  /* A corner of a canvas on lavender, the brand's indigo turned light,
-     with its dots. Nodes stay white. */
+  /* A corner of a canvas on stone blue, turned light, with navy dots.
+     Nodes stay white. */
   .hero {
     position: relative;
     z-index: 1;
     padding-block: var(--space-3xl) var(--section-gap-s);
-    background-color: #c9cde6;
-    background-image: radial-gradient(rgb(80 87 133 / 0.28) 1.1px, transparent 1.3px);
+    background-color: var(--color-stone-soft);
+    background-image: radial-gradient(rgb(3 32 61 / 0.18) 1.1px, transparent 1.3px);
     background-size: 18px 18px;
   }
 
@@ -164,7 +164,7 @@ const copy = { en, fr }[lang];
   }
 
   .hero__ai {
-    color: var(--color-accent);
+    color: var(--color-signal);
   }
 
   .hero__aside {
@@ -180,7 +180,7 @@ const copy = { en, fr }[lang];
   .hero__lede {
     font-size: var(--text-lead);
     line-height: 1.5;
-    color: #1e293b;
+    color: #03203d;
     text-wrap: pretty;
   }
 
@@ -244,7 +244,7 @@ const copy = { en, fr }[lang];
   .hero__terms {
     margin-top: var(--space-md);
     font-size: var(--text-sm);
-    color: #475569;
+    color: #3b5068;
   }
 
   .hero__made {

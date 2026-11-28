@@ -1,41 +1,42 @@
 /*
- * The system, by role. Colours are the brand's own three (cream, indigo
- * ink, indigo) plus the highlight gold, converted to OKLCH from the hex
- * values global.css used to hold; every neutral between them is derived
- * on the same hues so nothing introduces a new one.
- *
- * Plain :root, not @theme: the scale below must not replace Tailwind's
- * text-sm / text-lg steps, which the other pages still lean on.
- */
-/*
- * The system, by role, taken from the product's own theme (src/index.css in
- * the app repo): white surfaces on a slate-50 shell, slate text, the brand
- * indigo #505785, the highlight yellow, Nunito throughout. The site should
- * look like the place you land in when you click "Open a canvas".
+ * Palette "Encre navy": Egyptian Blue #03203D, Stone Blue #639CC5,
+ * Scarlet Red #EB2F33, applied to a light theme. Navy is the ink and the
+ * primary button, never a page ground; stone blue only tints grounds, dots
+ * and rings; scarlet is the one signal per screen (a key word, the AI
+ * switch, a struck line), never a large surface.
+ * Contrast (WCAG): ink/paper 15.4:1, white/accent 16.4:1, ink-2/paper
+ * 7.6:1, muted/paper 4.9:1, signal-strong/white 5.6:1, focus/white 5.4:1.
  *
  * Plain :root, not @theme: the scale below must not replace Tailwind's
  * text-sm / text-lg steps, which the other pages still lean on.
  */
 :root {
-  --color-paper: oklch(0.984 0.003 247.858); /* slate-50, the app's shell */
-  --color-paper-2: oklch(0.968 0.007 247.896); /* slate-100, the app's muted */
-  --color-paper-3: oklch(1 0 0); /* surface: cards, nodes, panels */
-  --color-ink: oklch(0.208 0.042 265.755); /* slate-900 */
-  --color-ink-2: oklch(0.446 0.043 257.281); /* slate-600 */
-  --color-muted: oklch(0.554 0.046 257.417); /* slate-500, the app's muted-foreground */
-  --color-rule: oklch(0.929 0.013 255.508); /* slate-200, the app's border */
-  --color-rule-2: oklch(0.869 0.022 252.894); /* slate-300 */
-  --color-accent: oklch(0.471 0.075 276.514); /* #505785, the brand */
-  --color-accent-2: oklch(0.41 0.075 276.514);
-  --color-accent-ink: oklch(0.984 0.003 247.858);
-  --color-accent-ink-2: oklch(0.87 0.03 276);
-  --color-highlight: oklch(0.852 0.199 91.936);
-  --color-focus: oklch(0.55 0.15 276);
-  --color-error: oklch(0.577 0.245 27.325);
+  --color-paper: #f6f8fb; /* the shell */
+  --color-paper-2: #eaf1f7; /* muted grounds */
+  --color-paper-3: #ffffff; /* surface: cards, nodes, panels */
+  --color-ink: #03203d; /* Egyptian Blue */
+  --color-ink-2: #3b5068;
+  --color-muted: #5e7188;
+  --color-rule: #dce5ee;
+  --color-rule-2: #c3d3e2;
+  --color-accent: #03203d; /* primary buttons: navy */
+  --color-accent-2: #12365c; /* hover */
+  --color-accent-ink: #ffffff;
+  --color-accent-ink-2: #a9c8e0;
+  --color-stone: #639cc5; /* Stone Blue */
+  --color-stone-2: #3f6e93; /* stone dark enough for rings and text */
+  --color-stone-soft: #dce8f2; /* the hero ground */
+  --color-stone-wash: #eef4f9; /* a lighter band ground */
+  --color-signal: #eb2f33; /* Scarlet Red: large text, marks */
+  --color-signal-strong: #c8232a; /* scarlet for small text and chips */
+  --color-signal-soft: #fdecec;
+  --color-highlight: var(--color-signal);
+  --color-focus: #3f6e93;
+  --color-error: #c8232a;
   --color-success: oklch(0.6 0.15 150);
-  --color-shade: oklch(0.208 0.042 265.755 / 0.06);
-  --color-shadow: oklch(0.208 0.042 265.755 / 0.18);
-  --color-dot: oklch(0.869 0.022 252.894);
+  --color-shade: rgb(3 32 61 / 0.06);
+  --color-shadow: rgb(3 32 61 / 0.18);
+  --color-dot: #c3d3e2;
 
   --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
   --weight-display: 700;

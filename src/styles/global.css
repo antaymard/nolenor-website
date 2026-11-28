@@ -1,5 +1,5 @@
 /* Hallmark · shape: narrative workflow (redesign of the kept sequence) · genre: editorial · theme: brand · redesign: full · job: sign up
- * paper: the app's slate-50 shell (tokens.css) · accent: #505785 · display and body: Nunito, as in the app · hero: Stage (/), the canvas bleeding off the right edge · nav: edge-aligned bar, links beside the wordmark · footer: index columns over a statement line (a real 13-link sitemap and the wishlist form) · signature: the product canvas running past the edge of the page
+ * paper: the app's slate-50 shell (tokens.css) · accent: #03203d navy, signal #eb2f33 scarlet, grounds in stone blue #639cc5 · display and body: Nunito, as in the app · hero: Stage (/), the canvas bleeding off the right edge · nav: edge-aligned bar, links beside the wordmark · footer: index columns over a statement line (a real 13-link sitemap and the wishlist form) · signature: the product canvas running past the edge of the page
  * axes: light/roman-serif/cool · posture: Restrained, one Committed band at the close · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the kept section order still reads as a software page; broke it with a switcher for the problem, a bento for the depth, rows for the FAQ and a closing band */
 /* Hallmark · waive 44c · the Stage visual bleeds off the outer edge on purpose · the Nolënor canvas runs past the page like a workbench past a window */
@@ -10,7 +10,7 @@
 /* Hallmark · dismissed 59 · two of the ten blocks are the one-line asides between hairlines, kept from the Nolënor page as quiet doors */
 /* Hallmark · dismissed 3 · the node wells carry inline icons beside the name, no tiles, nine real Nolënor node types */
 /* Hallmark · answered F4 · the inverse button is the primary itself, recoloured for the indigo closing band */
-/* Hallmark · dropped lucide:arrow-right, lucide:chevron-right · 63 names arrows glued to link text; the chevrons belonged to the old strip accordion */
+/* Hallmark · dropped tabler:arrow-right, tabler:chevron-right · 63 names arrows glued to link text; the chevrons belonged to the old strip accordion */
 /* Hallmark · reworded "You don't need an agent factory. You need a workshop." keeps both sentences at two sizes; "An apprentice, not a replacement." and the second lede sentence moved down the page · 58 names a hero of four text blocks */
 /* Hallmark · reworded "File it. Type it. Review it. Our tools made us operators." to the heading "Our tools made us operators." over the three chores as tabs · 58 caps the hero-sized head at six words, and the chores now work as controls */
 /* Hallmark · dropped "It's not you, it's the view: the tool stopped helping you think, and you started serving it." · 58 and the generated cadence craft.md names */
@@ -274,7 +274,7 @@ html {
   font-size: var(--text-sm);
 }
 
-/* The closing band's button: cream on indigo, the page turned inside out. */
+/* The closing band's button: white on navy, the page turned inside out. */
 .btn--inverse {
   border-color: var(--color-accent-ink);
   background: var(--color-accent-ink);
@@ -345,23 +345,23 @@ html {
    Tailwind classes: rounded-xl, border-slate-200, bg-surface,
    shadow 0 1px 2px, selection ring-2 blue-500/70, React Flow handles. */
 .canvas-dots {
-  background-color: oklch(0.984 0.003 247.858);
-  background-image: radial-gradient(oklch(0.869 0.022 252.894) 1.1px, transparent 1.3px);
+  background-color: #f6f8fb;
+  background-image: radial-gradient(#c3d3e2 1.1px, transparent 1.3px);
   background-size: 20px 20px;
 }
 
 .node {
   position: relative;
-  border: 1px solid oklch(0.929 0.013 255.508);
+  border: 1px solid #dce5ee;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+  box-shadow: 0 1px 2px rgb(3 32 61 / 0.05);
   color: var(--color-ink);
 }
 .node--selected {
   box-shadow:
-    0 3px 12px rgb(15 23 42 / 0.12),
-    0 0 0 2px rgb(59 130 246 / 0.7);
+    0 3px 12px rgb(3 32 61 / 0.12),
+    0 0 0 2px rgb(99 156 197 / 0.7);
 }
 /* Coloured nodes: the app's bg-{color}-200 / border-{color}-600. */
 .node--yellow { background: #fef08a; border-color: #ca8a04; }
@@ -374,7 +374,7 @@ html {
   padding: 14px 18px 16px;
   font-size: 15px;
   line-height: 1.55;
-  color: oklch(0.279 0.041 260.031);
+  color: #13304f;
 }
 .doc > * + * { margin-top: 0.6em; }
 .doc h1 { font-size: 1.75em; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; color: var(--color-ink); }
@@ -383,7 +383,7 @@ html {
 .doc strong { font-weight: 700; color: var(--color-ink); }
 .doc ul { padding-left: 1.2em; list-style: disc; }
 .doc li + li { margin-top: 0.3em; }
-.doc blockquote { padding-left: 14px; border-left: 3px solid oklch(0.869 0.022 252.894); color: var(--color-ink-2); }
+.doc blockquote { padding-left: 14px; border-left: 3px solid #c3d3e2; color: var(--color-ink-2); }
 .doc .check { list-style: none; padding-left: 0; }
 .doc .check li { display: flex; gap: 10px; align-items: baseline; }
 .doc .check li::before {
@@ -392,7 +392,7 @@ html {
   width: 15px;
   height: 15px;
   transform: translateY(2px);
-  border: 1.5px solid oklch(0.704 0.04 256.788);
+  border: 1.5px solid #8a9bb0;
   border-radius: 4px;
 }
 .doc .check li[data-checked]::before {
@@ -413,7 +413,7 @@ html {
   text-wrap: balance;
 }
 .title-node--selected {
-  box-shadow: 0 0 0 2px rgb(59 130 246 / 0.7);
+  box-shadow: 0 0 0 2px rgb(99 156 197 / 0.7);
 }
 /* React Flow handles: dark dots with a white edge, on the four sides. */
 .handles > i {
@@ -422,7 +422,7 @@ html {
   height: 9px;
   border: 1px solid #fff;
   border-radius: 50%;
-  background: #1a192b;
+  background: #03203d;
 }
 .handles > i:nth-child(1) { left: -5px; top: calc(50% - 4.5px); }
 .handles > i:nth-child(2) { right: -5px; top: calc(50% - 4.5px); }
@@ -435,11 +435,11 @@ html {
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border: 1px solid oklch(0.929 0.013 255.508);
+  border: 1px solid #dce5ee;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
-  color: #475569;
+  box-shadow: 0 4px 6px -1px rgb(3 32 61 / 0.08), 0 2px 4px -2px rgb(3 32 61 / 0.06);
+  color: #3b5068;
   font-size: 13px;
 }
 
@@ -457,7 +457,7 @@ html {
   transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 .link-node svg { width: 18px; height: 18px; flex-shrink: 0; }
-.link-node:hover { box-shadow: 0 3px 12px rgb(15 23 42 / 0.12), 0 0 0 2px rgb(59 130 246 / 0.5); }
+.link-node:hover { box-shadow: 0 3px 12px rgb(3 32 61 / 0.12), 0 0 0 2px rgb(99 156 197 / 0.5); }
 .link-node:active { transform: translateY(1px); }
 
 /* Nodes are not boxed in by the page's column: on wide screens, an image
@@ -481,7 +481,7 @@ html {
    and every one sits the same way. */
 .media {
   padding: 10px;
-  background: #f1f5f9;
+  background: #eaf1f7;
   overflow: hidden;
 }
 .media img,
@@ -509,7 +509,7 @@ html {
 /* A ground without dots, to alternate with the dotted canvas. */
 .ground-plain {
   background-color: #fff;
-  border-block: 1px solid #e8ecf1;
+  border-block: 1px solid #dce5ee;
 }
 
 /* ── Phones ──────────────────────────────────────────────────────────────
@@ -540,9 +540,9 @@ html {
     justify-content: center;
     border: 1px solid rgb(255 255 255 / 0.6);
     border-radius: 999px;
-    background: rgb(15 23 42 / 0.78);
+    background: rgb(3 32 61 / 0.78);
     color: #fff;
-    box-shadow: 0 4px 12px rgb(15 23 42 / 0.25);
+    box-shadow: 0 4px 12px rgb(3 32 61 / 0.25);
   }
 }
 
@@ -554,10 +554,10 @@ html {
   margin: 0;
   padding: 0;
   border: 0;
-  background: #0b1220;
+  background: #021629;
   color: #fff;
 }
-.zoom::backdrop { background: #0b1220; }
+.zoom::backdrop { background: #021629; }
 .zoom[open] {
   display: flex;
   flex-direction: column;

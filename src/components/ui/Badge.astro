@@ -6,13 +6,11 @@ interface Props {
 
 const { tone = "neutral", class: className = "" } = Astro.props;
 
-// --highlight (warm gold) fails contrast as a text color at any lightness
-// combo tested — it is used here ONLY as a chip background, always paired
-// with dark --foreground text, matching how the product app itself only
-// ever uses it as a small accent.
+// The scarlet signal, in its strong shade so white chip text clears AA
+// (5.6:1); the brighter scarlet stays for large type and marks.
 const tones = {
   brand: "bg-brand/10 text-brand",
-  highlight: "bg-highlight text-foreground",
+  highlight: "bg-[var(--color-signal-strong)] text-white",
   neutral: "bg-muted text-muted-foreground",
 };
 ---

@@ -48,15 +48,15 @@ const shared: Record<
   NodeKey,
   { icon: string; media?: { id: string; src?: ImageMetadata }; soon?: boolean }
 > = {
-  title: { icon: "lucide:heading", media: { id: "node-title", src: TitleImg } },
-  blocknote: { icon: "lucide:file-text", media: { id: "node-blocknote", src: BlocknoteImg } },
-  link: { icon: "lucide:link", media: { id: "node-link", src: LinkImg } },
-  pdf: { icon: "lucide:file", media: { id: "node-pdf", src: PDFImg } },
-  table: { icon: "lucide:table", media: { id: "node-table", src: TableImg } },
-  app: { icon: "lucide:layout-dashboard", media: { id: "node-app", src: AppImg } },
-  image: { icon: "lucide:image", media: { id: "node-image", src: ImageNodeImg } },
-  media: { icon: "lucide:play", media: { id: "node-media", src: AudioImg } },
-  custom: { icon: "lucide:shapes", soon: true },
+  title: { icon: "tabler:heading", media: { id: "node-title", src: TitleImg } },
+  blocknote: { icon: "tabler:file-text", media: { id: "node-blocknote", src: BlocknoteImg } },
+  link: { icon: "tabler:link", media: { id: "node-link", src: LinkImg } },
+  pdf: { icon: "tabler:file", media: { id: "node-pdf", src: PDFImg } },
+  table: { icon: "tabler:table", media: { id: "node-table", src: TableImg } },
+  app: { icon: "tabler:layout-dashboard", media: { id: "node-app", src: AppImg } },
+  image: { icon: "tabler:photo", media: { id: "node-image", src: ImageNodeImg } },
+  media: { icon: "tabler:player-play", media: { id: "node-media", src: AudioImg } },
+  custom: { icon: "tabler:triangle-square-circle", soon: true },
 };
 
 interface NodeCopy {

@@ -29,7 +29,7 @@ const en = {
   personas: [
     {
       key: "builders",
-      icon: "lucide:rocket",
+      icon: "tabler:rocket",
       name: "Builders",
       who: "Founders, indie makers, product people",
       promise: "Launch your product without losing anything on the way.",
@@ -41,7 +41,7 @@ const en = {
     },
     {
       key: "business",
-      icon: "lucide:store",
+      icon: "tabler:building-store",
       name: "Small businesses",
       who: "Workshops, agencies, studios, trades",
       promise: "Your whole business at a glance.",
@@ -53,7 +53,7 @@ const en = {
     },
     {
       key: "experts",
-      icon: "lucide:book-open",
+      icon: "tabler:book",
       name: "Consultants & experts",
       who: "Consultants, analysts, medical and legal",
       promise: "Five hundred pages, nine summaries.",
@@ -73,7 +73,7 @@ const fr: typeof en = {
   personas: [
     {
       key: "builders",
-      icon: "lucide:rocket",
+      icon: "tabler:rocket",
       name: "Builders",
       who: "Fondateurs, makers, équipes produit",
       promise: "Lancez votre produit sans rien perdre en route.",
@@ -85,7 +85,7 @@ const fr: typeof en = {
     },
     {
       key: "business",
-      icon: "lucide:store",
+      icon: "tabler:building-store",
       name: "Petites entreprises",
       who: "Ateliers, agences, studios, artisans",
       promise: "Toute votre entreprise, d’un seul coup d’œil.",
@@ -97,7 +97,7 @@ const fr: typeof en = {
     },
     {
       key: "experts",
-      icon: "lucide:book-open",
+      icon: "tabler:book",
       name: "Consultants et experts",
       who: "Conseil, analystes, médical, juridique",
       promise: "Cinq cents pages, neuf fiches.",
@@ -158,9 +158,9 @@ const copy = { en, fr }[lang];
               ))}
             </div>
             <a href={p.href} class="node link-node" rel="noopener noreferrer">
-              <Icon name="lucide:layout-dashboard" />
+              <Icon name="tabler:layout-dashboard" />
               {copy.open}
-              <Icon name="lucide:arrow-up-right" class="uc__ext" />
+              <Icon name="tabler:arrow-up-right" class="uc__ext" />
             </a>
           </div>
           <figure class="node media uc__shot bleed-right">
@@ -225,7 +225,7 @@ const copy = { en, fr }[lang];
     margin: 0 2px;
     font-size: inherit;
     line-height: inherit;
-    color: #2563eb;
+    color: var(--color-signal);
   }
 
   .uc__lede {
@@ -259,7 +259,7 @@ const copy = { en, fr }[lang];
     width: 22px;
     height: 22px;
     flex-shrink: 0;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .uc__persona span {
@@ -277,23 +277,23 @@ const copy = { en, fr }[lang];
   .uc__persona em {
     font-size: 13px;
     font-style: normal;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .uc__persona:hover {
     box-shadow:
-      0 3px 12px rgb(15 23 42 / 0.1),
-      0 0 0 1px rgb(59 130 246 / 0.4);
+      0 3px 12px rgb(3 32 61 / 0.1),
+      0 0 0 1px rgb(99 156 197 / 0.4);
   }
 
   .uc__persona[aria-selected="true"] {
     box-shadow:
-      0 3px 12px rgb(15 23 42 / 0.12),
-      0 0 0 2px rgb(59 130 246 / 0.7);
+      0 3px 12px rgb(3 32 61 / 0.12),
+      0 0 0 2px rgb(99 156 197 / 0.7);
   }
 
   .uc__persona[aria-selected="true"] :global(svg) {
-    color: #2563eb;
+    color: var(--color-signal);
   }
 
   .uc__wide {
@@ -371,33 +371,33 @@ const copy = { en, fr }[lang];
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #f1f5f9;
+    background: #eaf1f7;
     font-size: 12px;
     font-weight: 800;
-    color: #475569;
+    color: #3b5068;
   }
 
   .uc__scenario:hover {
     box-shadow:
-      0 3px 12px rgb(15 23 42 / 0.1),
-      0 0 0 1px rgb(59 130 246 / 0.4);
+      0 3px 12px rgb(3 32 61 / 0.1),
+      0 0 0 1px rgb(99 156 197 / 0.4);
   }
 
   .uc__scenario[aria-pressed="true"] {
     box-shadow:
-      0 3px 12px rgb(15 23 42 / 0.12),
-      0 0 0 2px rgb(59 130 246 / 0.7);
+      0 3px 12px rgb(3 32 61 / 0.12),
+      0 0 0 2px rgb(99 156 197 / 0.7);
   }
 
   .uc__scenario[aria-pressed="true"] .uc__n {
-    background: #2563eb;
+    background: var(--color-accent);
     color: #fff;
   }
 
   .uc__ext {
     width: 15px !important;
     height: 15px !important;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .uc__shot {

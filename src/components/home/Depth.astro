@@ -166,7 +166,7 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
         ))
       }
       <li class="depth__soon">
-        <span class="pin pin--static pin--soon" aria-hidden="true"><Icon name="lucide:workflow" /></span>
+        <span class="pin pin--static pin--soon" aria-hidden="true"><Icon name="tabler:route" /></span>
         <h3>
           {copy.soon.title} <span class="depth__tag">{copy.soon.tag}</span>
         </h3>
@@ -215,7 +215,7 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
     margin: 0 2px;
     font-size: inherit;
     line-height: inherit;
-    color: #2563eb;
+    color: var(--color-signal);
   }
 
   .depth__was {
@@ -265,8 +265,8 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
     justify-content: center;
     border: 2px solid #fff;
     border-radius: 50%;
-    background: #2563eb;
-    box-shadow: 0 2px 6px rgb(15 23 42 / 0.25);
+    background: var(--color-accent);
+    box-shadow: 0 2px 6px rgb(3 32 61 / 0.25);
     font-size: 13px;
     font-weight: 800;
     color: #fff;
@@ -304,12 +304,12 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
     flex-direction: column;
     gap: 4px;
     padding: 14px 16px;
-    border: 1px solid oklch(0.929 0.013 255.508);
+    border: 1px solid #dce5ee;
     border-radius: 12px;
     background: #fff;
     box-shadow:
-      0 0 0 2px rgb(59 130 246 / 0.7),
-      0 18px 40px -12px rgb(15 23 42 / 0.35);
+      0 0 0 2px rgb(99 156 197 / 0.7),
+      0 18px 40px -12px rgb(3 32 61 / 0.35);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -400,14 +400,14 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
   @keyframes pin-attract {
     0% {
       box-shadow:
-        0 2px 6px rgb(15 23 42 / 0.25),
-        0 0 0 0 rgb(37 99 235 / 0.5);
+        0 2px 6px rgb(3 32 61 / 0.25),
+        0 0 0 0 rgb(3 32 61 / 0.5);
     }
     70%,
     100% {
       box-shadow:
-        0 2px 6px rgb(15 23 42 / 0.25),
-        0 0 0 14px rgb(37 99 235 / 0);
+        0 2px 6px rgb(3 32 61 / 0.25),
+        0 0 0 14px rgb(3 32 61 / 0);
     }
   }
 
@@ -423,10 +423,10 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
 
   /* Not built yet: an outlined pin, and the item a shade quieter. */
   .pin--soon {
-    border: 1.5px dashed #94a3b8;
+    border: 1.5px dashed #8a9bb0;
     background: transparent;
     box-shadow: none;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .pin--soon :global(svg) {
@@ -435,7 +435,7 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
   }
 
   .depth__soon h3 {
-    color: #475569;
+    color: #3b5068;
   }
 
   .depth__tag {
@@ -443,12 +443,12 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
     margin-left: 6px;
     padding: 1px 8px;
     border-radius: 999px;
-    background: #f1f5f9;
+    background: #eaf1f7;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.02em;
     vertical-align: 2px;
-    color: #64748b;
+    color: #5e7188;
   }
 
   .pin--static {
@@ -498,11 +498,11 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
       display: block;
       grid-column: 1 / -1;
       margin-top: 12px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dce5ee;
       border-radius: 10px;
-      background-color: #f8fafc;
+      background-color: #f6f8fb;
       background-repeat: no-repeat;
-      box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+      box-shadow: 0 1px 2px rgb(3 32 61 / 0.05);
     }
 
     .depth__legend {
@@ -535,8 +535,8 @@ const cropStyle = (c: { x: number; y: number; w: number; h: number }) =>
       width: 34%;
       margin: 0;
       box-shadow:
-        0 24px 48px -16px rgb(15 23 42 / 0.3),
-        0 1px 2px rgb(15 23 42 / 0.06);
+        0 24px 48px -16px rgb(3 32 61 / 0.3),
+        0 1px 2px rgb(3 32 61 / 0.06);
     }
 
     .depth__legend {

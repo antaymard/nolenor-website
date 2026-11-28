@@ -107,7 +107,7 @@ const thread: Row[] = [
     <div class="chat-topbar">
       <span class="chat-dot"></span>
       <span class="chat-tab">{copy.tab}</span>
-      <Icon name="lucide:plus" class="chat-topicon" />
+      <Icon name="tabler:plus" class="chat-topicon" />
     </div>
 
     <div class="chat-thread">
@@ -124,7 +124,7 @@ const thread: Row[] = [
                     {row.chips.map((chip, index) => (
                       <span class="cf-chip" style={`--i: ${index}`}>
                         <Icon
-                          name={chip.done ? "lucide:check" : "lucide:file-text"}
+                          name={chip.done ? "tabler:check" : "tabler:file-text"}
                           class="cf-chipicon"
                         />
                         {chip.label}
@@ -140,13 +140,13 @@ const thread: Row[] = [
     </div>
 
     <div class="chat-input">
-      <Icon name="lucide:paperclip" class="chat-icon" />
+      <Icon name="tabler:paperclip" class="chat-icon" />
       <div class="chat-field">
         <span class="chat-placeholder">{copy.placeholder}</span>
         <span class="cf-typed" data-cf-text></span>
       </div>
       <span class="chat-send"
-        ><Icon name="lucide:arrow-up" class="chat-sendicon" /></span
+        ><Icon name="tabler:arrow-up" class="chat-sendicon" /></span
       >
     </div>
   </div>

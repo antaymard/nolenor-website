@@ -109,7 +109,7 @@ export const flagship: Record<Lang, Flagship> = {
 };
 
 // Icons are shared by both languages, in vignette order.
-const vignetteIcons = ["lucide:flask-conical", "lucide:shield-check", "lucide:pen-tool"] as const;
+const vignetteIcons = ["tabler:flask", "tabler:shield-check", "tabler:pencil"] as const;
 
 type VignetteCopy = Omit<Vignette, "icon">;
 

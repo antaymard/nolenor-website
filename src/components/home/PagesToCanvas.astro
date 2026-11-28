@@ -56,10 +56,10 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
       <div class="ptc__ws" data-el="ws">
         <span class="ptc__ws-tile" data-el="ws-tile">N</span>
         <span class="ptc__ws-name" data-el="ws-name">{WS}</span>
-        <Icon name="lucide:chevron-down" class="ptc__ico-s" />
+        <Icon name="tabler:chevron-down" class="ptc__ico-s" />
       </div>
       <div class="ptc__search" data-el="search">
-        <Icon name="lucide:search" class="ptc__ico" />
+        <Icon name="tabler:search" class="ptc__ico" />
         <span class="ptc__grow">Search</span>
         <span class="ptc__kbd" data-el="kbd">Ctrl K</span>
       </div>
@@ -73,7 +73,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
           </div>
         ) : (
           <div class:list={["ptc__row", r.active && "ptc__row--active"]} data-row={i} style={`padding-left:${px(4 + r.depth * 14)}`}>
-            <span class="ptc__chev" data-el="chev"><Icon name="lucide:chevron-down" class="ptc__ico-s" /></span>
+            <span class="ptc__chev" data-el="chev"><Icon name="tabler:chevron-down" class="ptc__ico-s" /></span>
             <span class="ptc__glyph">
               <span class="ptc__glyph-page" data-el="page"><Icon name={r.icon} class="ptc__ico ptc__muted" /></span>
               <span class="ptc__glyph-tile" data-el="tile" style={`background:${r.tile}`}>{r.label[0]}</span>
@@ -90,21 +90,21 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
       </div>
       <div class="ptc__dock" data-el="dock">
         <div class="ptc__dock-head" data-el="dock-head">
-          <Icon name="lucide:notebook-text" class="ptc__ico" />
+          <Icon name="tabler:notebook" class="ptc__ico" />
           {PAGE}
         </div>
       </div>
 
       <!-- The page tool's chrome, which leaves -->
       <div class="ptc__topbar" data-el="topbar" style={`left:${px(MAIN.x)};width:${px(MAIN.w)}`}>
-        <span class="ptc__plus"><Icon name="lucide:plus" class="ptc__ico" /></span>
+        <span class="ptc__plus"><Icon name="tabler:plus" class="ptc__ico" /></span>
       </div>
       <div class="ptc__meta" data-el="meta">
         <span>Edited 2h ago</span><span>Share</span>
-        <Icon name="lucide:star" class="ptc__ico" /><Icon name="lucide:ellipsis" class="ptc__ico" />
+        <Icon name="tabler:star" class="ptc__ico" /><Icon name="tabler:dots" class="ptc__ico" />
       </div>
       <div class="ptc__dock-tab" data-el="weekly-tab" style={`left:${px(DOCK.x + 164)}`}>
-        <Icon name="lucide:notebook-text" class="ptc__ico" />
+        <Icon name="tabler:notebook" class="ptc__ico" />
         {WEEKLY}
       </div>
 
@@ -122,9 +122,9 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
       <div class="ptc__crumb" data-el="crumb" style={at(CRUMB.a)}>
         Clients <span class="ptc__sep">/</span> Halden Logistics <span class="ptc__sep">/</span>
         <span class="ptc__crumb-page" data-el="crumb-page">{PAGE}</span>
-        <span class="ptc__pop" data-el="crumb-chev"><Icon name="lucide:chevron-down" class="ptc__ico-s" /></span>
+        <span class="ptc__pop" data-el="crumb-chev"><Icon name="tabler:chevron-down" class="ptc__ico-s" /></span>
         <span class="ptc__crumb-tools ptc__pop" data-el="crumb-tools">
-          <Icon name="lucide:undo-2" class="ptc__ico" /><Icon name="lucide:redo-2" class="ptc__ico ptc__faint" /><Icon name="lucide:cloud-check" class="ptc__ico ptc__ok" />
+          <Icon name="tabler:arrow-back-up" class="ptc__ico" /><Icon name="tabler:arrow-forward-up" class="ptc__ico ptc__faint" /><Icon name="tabler:cloud-check" class="ptc__ico ptc__ok" />
         </span>
       </div>
 
@@ -159,9 +159,9 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     <p class="title-node title-node--selected ptc__intro-title">{copy.introTitle}<span class="handles" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
     <span class="ptc__intro-edge" aria-hidden="true"></span>
     <p class="node doc ptc__intro-sub">{copy.introSub}</p>
-    <button type="button" class="btn ptc__play" data-ptc-play><Icon name="lucide:play" />{copy.play}</button>
+    <button type="button" class="btn ptc__play" data-ptc-play><Icon name="tabler:player-play" />{copy.play}</button>
   </div>
-  <button type="button" class="ptc__full" data-ptc-full aria-label={copy.full}><Icon name="lucide:maximize-2" /></button>
+  <button type="button" class="ptc__full" data-ptc-full aria-label={copy.full}><Icon name="tabler:maximize" /></button>
   </div>
 
   <div class="ptc__control">
@@ -169,10 +169,10 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     <input type="range" min="0" max="1000" value="0" step="1" aria-label={copy.slider} data-ptc-range />
     <span aria-hidden="true">{copy.to}</span>
     <button type="button" class="ptc__replay" data-ptc-replay data-shown="false" tabindex="-1" aria-hidden="true">
-      <Icon name="lucide:rotate-ccw" />{copy.replay}
+      <Icon name="tabler:rotate" />{copy.replay}
     </button>
   </div>
-  <button type="button" class="ptc__close" data-ptc-close aria-label={copy.close}><Icon name="lucide:x" /></button>
+  <button type="button" class="ptc__close" data-ptc-close aria-label={copy.close}><Icon name="tabler:x" /></button>
   <figcaption class="sr-only">{copy.caption}</figcaption>
 </figure>
 <div class="ptc__backdrop" data-ptc-backdrop hidden></div>
@@ -224,7 +224,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     width: 13px;
     height: 13px;
     flex-shrink: 0;
-    color: #64748b;
+    color: #5e7188;
   }
   .ptc__muted {
     color: #91918e;
@@ -253,7 +253,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
   }
   .ptc__ws-name {
     white-space: nowrap;
-    color: #0f172a;
+    color: #03203d;
   }
   .ptc__search {
     display: flex;
@@ -268,7 +268,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
   .ptc__kbd {
     margin-right: 8px;
     padding: 0 4px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce5ee;
     border-radius: 4px;
     background: #fff;
     font-size: 11px;
@@ -345,8 +345,8 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
   .ptc__dots {
     position: absolute;
     inset: 0;
-    background-color: #f8fafc;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1.2px);
+    background-color: #f6f8fb;
+    background-image: radial-gradient(#c3d3e2 1px, transparent 1.2px);
     background-size: 20px 20px;
   }
   .ptc__toolbar {
@@ -360,9 +360,9 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     align-items: center;
     gap: 8px;
     padding-left: 12px;
-    border-bottom: 1px solid rgb(226 232 240 / 0.7);
+    border-bottom: 1px solid rgb(220 229 238 / 0.7);
     font-weight: 700;
-    color: #0f172a;
+    color: #03203d;
   }
 
   /* The page tool's chrome */
@@ -399,7 +399,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     gap: 6px;
     padding-left: 10px;
     font-weight: 600;
-    color: #475569;
+    color: #3b5068;
   }
 
   .ptc__edges {
@@ -407,7 +407,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     left: 0;
     overflow: visible;
     fill: none;
-    stroke: #94a3b8;
+    stroke: #8a9bb0;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -427,10 +427,10 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     border: 1px solid transparent;
   }
   .ptc__sep {
-    color: #cbd5e1;
+    color: #c3d3e2;
   }
   .ptc__crumb-page {
-    color: #0f172a;
+    color: #03203d;
   }
   .ptc__crumb-tools {
     display: flex;
@@ -438,8 +438,8 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     gap: 6px;
     margin-left: 4px;
     padding-left: 8px;
-    border-left: 1px solid #e2e8f0;
-    color: #475569;
+    border-left: 1px solid #dce5ee;
+    color: #3b5068;
   }
 
   .ptc__fly {
@@ -513,8 +513,8 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     justify-content: center;
     gap: 0;
     padding: 4cqw;
-    background-color: #f8fafc;
-    background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.3px);
+    background-color: #f6f8fb;
+    background-image: radial-gradient(#c3d3e2 1.1px, transparent 1.3px);
     background-size: 18px 18px;
     text-align: center;
     transition:
@@ -636,9 +636,9 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
       justify-content: center;
       border: 1px solid rgb(255 255 255 / 0.6);
       border-radius: 999px;
-      background: rgb(15 23 42 / 0.78);
+      background: rgb(3 32 61 / 0.78);
       color: #fff;
-      box-shadow: 0 4px 12px rgb(15 23 42 / 0.25);
+      box-shadow: 0 4px 12px rgb(3 32 61 / 0.25);
     }
 
     .ptc__full :global(svg),
@@ -699,7 +699,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    background: rgb(15 23 42 / 0.78);
+    background: rgb(3 32 61 / 0.78);
     color: #fff;
   }
 
@@ -708,7 +708,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     inset: 0;
     z-index: 500;
     display: block;
-    background: #0b1220;
+    background: #021629;
   }
 
   /* The control */
@@ -717,7 +717,7 @@ const at = (r: { x: number; y: number; w: number; h: number }) => `left:${px(r.x
     align-items: center;
     gap: var(--space-md);
     padding: 4px 16px;
-    border-top: 1px solid oklch(0.929 0.013 255.508);
+    border-top: 1px solid #dce5ee;
     font-size: var(--text-sm);
     font-weight: 700;
     color: var(--color-ink-2);
