@@ -1,0 +1,277 @@
+---
+import { Icon } from "astro-icon/components";
+import { getLang } from "@/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+const en = {
+  heading: ["Bring your ", "tools", " onto the canvas"] as [string, string, string],
+  lede: "Connect the apps you already use. Nolë works in them for you, and App nodes turn their data into dashboards that stay up to date.",
+  cards: [
+    {
+      icon: "tabler:robot",
+      title: "Nolë works in your tools",
+      body: "Connect Gmail, Notion, Slack or GitHub once. Nolë can then read a thread, update a page or open an issue, and every step shows on the canvas.",
+    },
+    {
+      icon: "tabler:layout-dashboard",
+      title: "Custom apps, live dashboards",
+      body: "An App node pulls from Stripe, HubSpot or Google Sheets and builds the dashboard you need, right next to your notes. It refreshes on its own.",
+    },
+  ],
+  rowsLabel: "Tools you can connect",
+};
+const fr: typeof en = {
+  heading: ["Branchez vos ", "outils", " sur le canvas"],
+  lede: "Connectez les apps que vous utilisez déjà. Nolë agit dedans pour vous, et les App nodes transforment leurs données en tableaux de bord toujours à jour.",
+  cards: [
+    {
+      icon: "tabler:robot",
+      title: "Nolë agit dans vos outils",
+      body: "Connectez Gmail, Notion, Slack ou GitHub une fois. Nolë peut alors lire un fil, mettre à jour une page ou ouvrir un ticket, et chaque étape apparaît sur le canvas.",
+    },
+    {
+      icon: "tabler:layout-dashboard",
+      title: "Apps sur mesure, dashboards vivants",
+      body: "Un App node puise dans Stripe, HubSpot ou Google Sheets et construit le tableau de bord qu’il vous faut, juste à côté de vos notes. Il se met à jour tout seul.",
+    },
+  ],
+  rowsLabel: "Outils connectables",
+};
+const copy = { en, fr }[lang];
+
+/*
+ * Two rows of logos, sliding in opposite directions: the first leans on the
+ * tools Nolë acts in (mail, docs, chat, tickets), the second on the sources
+ * a dashboard reads from. Logos come from Simple Icons, one ink for all so
+ * the band reads as one surface rather than a sticker wall.
+ */
+const rows: [string, string][][] = [
+  [
+    ["simple-icons:gmail", "Gmail"],
+    ["simple-icons:googledrive", "Google Drive"],
+    ["simple-icons:googlecalendar", "Google Calendar"],
+    ["simple-icons:notion", "Notion"],
+    ["simple-icons:slack", "Slack"],
+    ["simple-icons:microsoftoutlook", "Outlook"],
+    ["simple-icons:microsoftteams", "Teams"],
+    ["simple-icons:linear", "Linear"],
+    ["simple-icons:github", "GitHub"],
+    ["simple-icons:jira", "Jira"],
+    ["simple-icons:figma", "Figma"],
+    ["simple-icons:trello", "Trello"],
+    ["simple-icons:asana", "Asana"],
+    ["simple-icons:dropbox", "Dropbox"],
+  ],
+  [
+    ["simple-icons:googlesheets", "Google Sheets"],
+    ["simple-icons:airtable", "Airtable"],
+    ["simple-icons:hubspot", "HubSpot"],
+    ["simple-icons:salesforce", "Salesforce"],
+    ["simple-icons:stripe", "Stripe"],
+    ["simple-icons:shopify", "Shopify"],
+    ["simple-icons:googleanalytics", "Google Analytics"],
+    ["simple-icons:posthog", "PostHog"],
+    ["simple-icons:supabase", "Supabase"],
+    ["simple-icons:postgresql", "PostgreSQL"],
+    ["simple-icons:microsoftexcel", "Excel"],
+    ["simple-icons:mailchimp", "Mailchimp"],
+    ["simple-icons:zendesk", "Zendesk"],
+    ["simple-icons:quickbooks", "QuickBooks"],
+  ],
+];
+---
+
+<section id="integrations" class="int" aria-labelledby="int-heading">
+  <div class="wrap int__intro">
+    <h2 id="int-heading" class="title-node int__heading">{copy.heading[0]}<span class="title-node title-node--selected int__word">{copy.heading[1]}<span class="handles" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>{copy.heading[2]}</h2>
+    <p class="int__lede">{copy.lede}</p>
+  </div>
+
+  <div class="wrap int__cards">
+    {
+      copy.cards.map((c) => (
+        <div class="node int__card">
+          <span class="int__icon"><Icon name={c.icon} /></span>
+          <h3 class="int__title">{c.title}</h3>
+          <p class="int__body">{c.body}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="int__rows" role="list" aria-label={copy.rowsLabel}>
+    {
+      rows.map((row, i) => (
+        <div class:list={["int__row", i % 2 && "int__row--rev"]}>
+          <div class="int__track">
+            {[0, 1].map((copyIndex) =>
+              row.map(([icon, name]) => (
+                <span class="int__logo" role={copyIndex ? undefined : "listitem"} aria-hidden={copyIndex ? "true" : undefined}>
+                  <Icon name={icon} />
+                  {name}
+                </span>
+              )),
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .int {
+    padding-block: var(--section-gap) var(--space-xl);
+    overflow: hidden;
+  }
+
+  .int__intro {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .int__heading {
+    margin: 0 0 var(--space-md) -8px;
+    font-size: var(--text-section);
+    line-height: 1.3;
+  }
+
+  /* "outils" / "tools", the word the section is about, a selected Title node. */
+  .int__word {
+    padding: 0 6px;
+    margin: 0 2px;
+    font-size: inherit;
+    line-height: inherit;
+    color: var(--color-signal);
+  }
+
+  .int__lede {
+    max-width: 36rem;
+    font-size: var(--text-lead);
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+
+  .int__cards {
+    display: grid;
+    gap: var(--gap-columns);
+    margin-bottom: var(--space-3xl);
+  }
+
+  @media (min-width: 48rem) {
+    .int__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .int__card {
+    padding: var(--space-lg);
+  }
+
+  .int__icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--space-md);
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 22px;
+  }
+
+  .int__title {
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+
+  .int__body {
+    max-width: 38ch;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+
+  /* The rows run edge to edge and fade out at both ends. */
+  .int__rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .int__row {
+    display: flex;
+  }
+
+  .int__track {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-md);
+    padding-right: var(--space-md);
+    animation: int-slide 60s linear infinite;
+  }
+
+  .int__row--rev .int__track {
+    animation-direction: reverse;
+    animation-duration: 70s;
+  }
+
+  .int__rows:hover .int__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes int-slide {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .int__logo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(3 32 61 / 0.05);
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--color-ink-2);
+    white-space: nowrap;
+  }
+
+  .int__logo svg {
+    width: 22px;
+    height: 22px;
+    color: var(--color-ink);
+  }
+
+  /* Without motion the rows stop and wrap, so every logo stays visible. */
+  @media (prefers-reduced-motion: reduce) {
+    .int__rows {
+      mask-image: none;
+    }
+    .int__row {
+      justify-content: center;
+      padding-inline: var(--gutter);
+    }
+    .int__track {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+      justify-content: center;
+      animation: none;
+    }
+    .int__logo[aria-hidden="true"] {
+      display: none;
+    }
+  }
+</style>
