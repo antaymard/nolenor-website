@@ -5,7 +5,7 @@ import { getLang } from "@/i18n";
 const lang = getLang(Astro.currentLocale);
 
 const en = {
-  heading: ["A tool for thinking, first. And AI as the ", "accelerator", "."] as [string, string, string],
+  heading: ["A tool for thinking, first. And AI as the ", "accelerator", ""] as [string, string, string],
   lede: "Nolënor is above all an interface to think and create, visually. It works fully without AI. When you need it, switch it on: it speeds your work up, without doing it for you.",
   ai: "AI",
   window: "WMS rollout · budget",
@@ -28,7 +28,7 @@ const en = {
   },
 };
 const fr: typeof en = {
-  heading: ["D’abord un outil pour penser. Et l’IA en ", "accélérateur", "."] as [string, string, string],
+  heading: ["D’abord un outil pour penser. Et l’IA en ", "accélérateur", ""] as [string, string, string],
   lede: "Nolënor est avant tout une interface pour penser et créer, visuellement. Elle fonctionne pleinement sans IA. Quand vous en avez besoin, allumez-la : elle accélère votre travail, sans le faire à votre place.",
   ai: "IA",
   window: "Déploiement WMS · budget",
@@ -65,7 +65,7 @@ const modes = ["off", "on"] as const;
 <section id="ai" class="ai" aria-labelledby="ai-heading" data-ai-section data-state="off">
   <div class="wrap ai__intro">
     <h2 id="ai-heading" class="title-node ai__heading">{copy.heading[0]}<span class="title-node title-node--selected ai__word">{copy.heading[1]}<span class="handles" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>{copy.heading[2]}</h2>
-    <div class="node doc ai__lede"><p>{copy.lede}</p></div>
+    <p class="ai__lede">{copy.lede}</p>
   </div>
   <div class="wrap ai__layout ai__layout--wide">
     <div class="node ai__window">
@@ -200,8 +200,8 @@ const modes = ["off", "on"] as const;
 
 <style>
   /* A change of ground mid-page: the navy band, with stone-blue dots, edge
-     to edge. The white nodes float on it; only the heading sits on the
-     ground and turns white, and the scarlet word reads against the navy. */
+     to edge. The white nodes float on it; the heading and lede sit on the
+     ground and turn light, and the scarlet word reads against the navy. */
   .ai {
     padding-block: var(--section-gap) var(--section-gap);
     background-color: var(--color-ink);
@@ -240,11 +240,12 @@ const modes = ["off", "on"] as const;
     color: var(--color-signal);
   }
 
+  /* The lede sits straight on the navy, no node around it. */
   .ai__lede {
-    display: block;
-    width: fit-content;
     max-width: 34rem;
     font-size: var(--text-lead);
+    line-height: 1.55;
+    color: #c9d8e6;
   }
 
   .ai__layout {
