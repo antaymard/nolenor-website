@@ -97,11 +97,30 @@ const groups = [
 </footer>
 
 <style>
-  /* A plain grey ground, without the canvas dots: the page has ended. */
+  /* A plain navy ground, without the canvas dots: the page has ended.
+     The role tokens are turned over locally so every rule below reads
+     light on dark without its own override. */
   .foot {
+    --color-ink: #ffffff;
+    --color-ink-2: #c9d8e6;
+    --color-muted: #a9bdd0;
+    --color-rule: rgb(255 255 255 / 0.14);
+    --color-accent: #ffffff;
+    --color-accent-2: var(--color-stone-soft);
+    --color-accent-ink: #03203d;
+    --color-focus: var(--color-stone);
+    --foreground: #ffffff;
     padding-top: var(--space-3xl);
-    border-top: var(--rule-hair) solid #dce5ee;
-    background: #eaf1f7;
+    background: #03203d;
+    color: var(--color-ink-2);
+  }
+
+  .foot__form input {
+    color: #03203d;
+  }
+
+  .foot__form input::placeholder {
+    color: #5e7188;
   }
 
   .foot__top {

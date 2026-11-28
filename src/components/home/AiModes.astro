@@ -199,14 +199,26 @@ const modes = ["off", "on"] as const;
 </script>
 
 <style>
-  /* A change of ground mid-page: stone blue, very light, with its dots,
-     edge to edge. */
+  /* A change of ground mid-page: the navy band, with stone-blue dots, edge
+     to edge. The white nodes float on it; only the heading sits on the
+     ground and turns white, and the scarlet word reads against the navy. */
   .ai {
     padding-block: var(--section-gap) var(--section-gap);
-    background-color: var(--color-stone-wash);
-    background-image: radial-gradient(rgb(3 32 61 / 0.14) 1.1px, transparent 1.3px);
+    background-color: var(--color-ink);
+    background-image: radial-gradient(rgb(99 156 197 / 0.28) 1.1px, transparent 1.3px);
     background-size: 20px 20px;
-    border-block: 1px solid #dce5ee;
+  }
+
+  .ai .ai__heading {
+    color: #fff;
+  }
+
+  .ai .ai__word {
+    box-shadow: 0 0 0 2px var(--color-stone);
+  }
+
+  .ai .node {
+    border-color: transparent;
   }
 
   .ai__intro {
