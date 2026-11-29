@@ -26,8 +26,8 @@ interface RawLink {
 }
 
 const primary: RawLink[] = [
-  { label: { en: "Why", fr: "Pourquoi" }, href: "/#why" },
   { label: { en: "Use cases", fr: "Usages" }, href: "/#use-cases" },
+  { label: { en: "Why", fr: "Pourquoi" }, href: "/#why" },
   { label: { en: "Pricing", fr: "Prix" }, href: "/#pricing" },
 ];
 
