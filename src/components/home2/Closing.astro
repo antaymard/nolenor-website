@@ -1,0 +1,128 @@
+---
+import { Icon } from "astro-icon/components";
+import Paint from "@/components/home2/Paint.astro";
+import Logo from "@/components/ui/Logo.astro";
+import { APP_SIGNUP_URL, PUBLIC_CANVAS_URL } from "@/lib/constants";
+import { PAINTINGS } from "@/lib/paintings";
+import { getLang, localizePath } from "@/i18n";
+
+const lang = getLang(Astro.currentLocale);
+const fr = lang === "fr";
+
+const copy = {
+  title: fr ? "Le canvas calme pour vos projets." : "The calm canvas for your projects.",
+  body: fr
+    ? "Gratuit pendant la bêta, toutes les fonctionnalités incluses, et vos données exportables à tout moment."
+    : "Free during the beta, every feature included, and your data exportable at any time.",
+  cta: fr ? "Ouvrir un canvas" : "Open a canvas",
+  second: fr ? "Voir un vrai canvas" : "See a real canvas",
+  manifesto: fr ? "Lire le manifeste" : "Read the manifesto",
+  credits: fr ? "Peintures du domaine public" : "Public-domain paintings",
+};
+
+const credits = Object.values(PAINTINGS)
+  .map((p) => `${p.artist}, ${p.title} (${p.year})`)
+  .join(" · ");
+
+/*
+ * The last word, as a two-part card: a painting holding the mark on the
+ * left, the sentence and the two ways in on the right.
+ */
+---
+
+<section class="block closing" aria-labelledby="closing-title">
+  <div class="close">
+    <div class="pcard close__art">
+      <Paint name="poppies" at="30% 70%" sizes="(min-width: 60rem) 600px, 100vw" />
+      <span class="close__mark"><Logo markOnly /></span>
+    </div>
+    <div class="close__txt">
+      <h2 id="closing-title" class="h-sec">{copy.title}</h2>
+      <p class="close__body">{copy.body}</p>
+      <div class="close__actions">
+        <a href={APP_SIGNUP_URL} class="btn btn--lg" rel="noopener noreferrer"><Icon name="lucide:layout-grid" />{copy.cta}</a>
+        <a href={PUBLIC_CANVAS_URL} class="btn btn--lg btn--inverse" rel="noopener noreferrer">{copy.second}</a>
+      </div>
+      <a class="more" href={localizePath("/manifesto", lang)}>{copy.manifesto}<Icon name="lucide:arrow-right" /></a>
+    </div>
+  </div>
+  <p class="fine close__credits"><span>{copy.credits} :</span> {credits}.</p>
+</section>
+
+<style>
+  .closing {
+    padding-bottom: 24px;
+  }
+
+  .close {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+    border-radius: 28px;
+    background: var(--color-paper-2);
+  }
+
+  .close__art {
+    display: grid;
+    place-items: center;
+    min-height: 380px;
+  }
+
+  .close__mark {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+    background: rgb(255 255 255 / 0.9);
+    color: #475569;
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.35);
+    backdrop-filter: blur(10px);
+  }
+
+  .close__mark :global(svg) {
+    width: 60px;
+    height: 60px;
+  }
+
+  .close__txt {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 16px;
+    padding: 40px 40px 40px 32px;
+  }
+
+  .close__body {
+    max-width: 400px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-ink-2);
+  }
+
+  .close__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 4px;
+  }
+
+  .close__credits {
+    margin-top: 20px;
+    color: var(--color-muted);
+    font-size: 11.5px;
+  }
+
+  @media (max-width: 52rem) {
+    .close {
+      grid-template-columns: 1fr;
+    }
+    .close__art {
+      min-height: 240px;
+    }
+    .close__txt {
+      padding: 20px 12px 24px;
+    }
+  }
+</style>

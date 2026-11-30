@@ -1,0 +1,190 @@
+---
+import { Icon } from "astro-icon/components";
+import Paint from "@/components/home2/Paint.astro";
+import { APP_SIGNUP_URL, PUBLIC_CANVAS_URL } from "@/lib/constants";
+import { getLang } from "@/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+const en = {
+  pillNew: "Beta",
+  pill: "Free until the end of 2026",
+  line: "Nolënor is a calm, infinite canvas to think through and run your projects.",
+  sub: "Documents, databases, live numbers and mini-apps, side by side. With AI when you need it, without it the rest of the time.",
+  cta: "Open a canvas",
+  second: "See a real canvas",
+  fine: "Open beta · No card · Export any time · Made in France",
+  alt: "A crêperie’s opening canvas in Nolënor: three sub-canvases (works, menu and suppliers, team), a task board, two computed values (progress, budget committed) and two photos.",
+};
+const fr: typeof en = {
+  pillNew: "Bêta",
+  pill: "Gratuit jusqu’à fin 2026",
+  line: "Nolënor est un canvas infini et calme, pour penser et piloter vos projets.",
+  sub: "Documents, bases de données, chiffres en direct et mini-apps, côte à côte. Avec l’IA quand vous en avez besoin, sans elle le reste du temps.",
+  cta: "Ouvrir un canvas",
+  second: "Voir un vrai canvas",
+  fine: "Bêta ouverte · Sans carte · Export à tout moment · Made in France",
+  alt: "Le canvas d’ouverture d’une crêperie dans Nolënor : trois sous-canvas (travaux, carte et fournisseurs, équipe), un tableau de tâches, deux valeurs calculées (avancement, budget engagé) et deux photos.",
+};
+const copy = { en, fr }[lang];
+
+/*
+ * Centred and quiet: a pill pointing at the price, one sentence as the
+ * headline, a grey line under it, two pills (ink, then soft), the small
+ * print. Below, a painting in a rounded frame with the app's window in the
+ * middle of it, playing the hero clip.
+ */
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__words">
+    <a class="pill in-1" href="#pricing">
+      <span class="pill__new">{copy.pillNew}</span>
+      {copy.pill}
+      <Icon name="lucide:arrow-right" />
+    </a>
+    <h1 id="hero-title" class="hero__line in-2">{copy.line}</h1>
+    <p class="hero__sub in-2">{copy.sub}</p>
+    <div class="hero__actions in-3">
+      <a href={APP_SIGNUP_URL} class="btn btn--lg" rel="noopener noreferrer">
+        <Icon name="lucide:layout-grid" />{copy.cta}
+      </a>
+      <a href={PUBLIC_CANVAS_URL} class="btn btn--lg btn--soft" rel="noopener noreferrer">{copy.second}</a>
+    </div>
+    <p class="fine in-4">{copy.fine}</p>
+  </div>
+
+  <div class="hero__frame pframe in-frame">
+    <Paint name="springtime" at="62% 40%" eager sizes="(min-width: 1300px) 1250px, 100vw" />
+    <div class="window hero__window">
+      <video
+        src={`/clips/hero-${lang}.mp4`}
+        poster={`/clips/hero-${lang}.webp`}
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        data-autoplay-on-scroll
+        aria-label={copy.alt}
+      ></video>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: 92px;
+  }
+
+  .hero__words {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 0 var(--gutter) 56px;
+    text-align: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 4px 12px 4px 4px;
+    border-radius: 999px;
+    background: var(--color-paper-2);
+    font-size: 13px;
+    color: var(--color-ink);
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .pill:hover {
+    background: var(--color-fill-2);
+  }
+
+  .pill__new {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .pill :global(svg) {
+    width: 13px;
+    height: 13px;
+    color: var(--color-ink-2);
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .pill:hover :global(svg) {
+    transform: translateX(2px);
+  }
+
+  .hero__line {
+    max-width: 30ch;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.45;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .hero__sub {
+    max-width: 430px;
+    margin: -6px 0 0;
+    font-size: 14px;
+    color: var(--color-ink-2);
+    text-wrap: balance;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 6px;
+  }
+
+  .hero__frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: min(80vh, 820px);
+    min-height: 420px;
+    margin: 0 calc(var(--edge) - 60px);
+    border-radius: 24px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #b9c4a8;
+  }
+
+  .hero__window {
+    width: min(84%, 1020px, calc((min(80vh, 820px) - 110px) * 1.7778));
+    aspect-ratio: 16 / 9;
+    border-radius: clamp(6px, 0.9vw, 12px);
+  }
+
+  @media (max-width: 80rem) {
+    .hero__frame {
+      margin-inline: var(--gutter);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .hero {
+      padding-top: 56px;
+    }
+    .hero__frame {
+      height: auto;
+      min-height: 0;
+      padding: 48px 0;
+      margin-inline: 8px;
+      border-radius: 18px;
+    }
+    .hero__window {
+      width: calc(100% - 24px);
+    }
+  }
+</style>

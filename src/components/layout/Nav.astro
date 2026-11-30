@@ -15,44 +15,35 @@ const otherLang = lang === "fr" ? "en" : "fr";
 const switchHref = translatePath(Astro.url.pathname, otherLang);
 
 /*
- * An edge-aligned bar on the page's own paper, not a floating glass pill:
- * the wordmark and the section links on the left, the way in on the right.
- * A hairline underneath is the only thing that separates it from the page.
+ * A floating frosted bar, inset from the page edges and rounded: the
+ * wordmark on the left, the section links centred, the way in on the right
+ * as a small ink pill. It stays on top of everything as the page scrolls.
  *
- * Below 60rem the links fold into a menu button beside the CTA, which stays
- * in the bar: the button opens a panel under the bar (not a drawer) with
- * the sections, Help, Login and the other language. Escape, a tap outside
- * or on a link closes it.
+ * Below 60rem the links fold into a menu button beside the CTA: the button
+ * opens a panel under the bar with the sections, Help, Login and the other
+ * language. Escape, a tap outside or on a link closes it.
  *
- * Which link is highlighted is set by nav-active.ts; without JS they are
- * still ordinary working anchors, just never highlighted.
+ * Which link is highlighted is set by nav-active.ts.
  */
 ---
 
 <header class="bar">
-  <div class="wrap bar__inner">
-    <div class="bar__left">
-      <Logo iconClass="h-6 w-6 text-foreground" textClass="text-base" />
-
-      <nav aria-label={t("nav.sections")} class="bar__links" data-nav-links>
-        {
-          primaryNavLinks.map((link) => (
-            <a href={link.href} class="nav-link">
-              {link.label}
-            </a>
-          ))
-        }
-      </nav>
+  <div class="bar__inner">
+    <div class="bar__brand">
+      <Logo iconClass="h-6 w-6 text-foreground" textClass="text-[14px]" />
     </div>
 
+    <nav aria-label={t("nav.sections")} class="bar__links" data-nav-links>
+      {
+        primaryNavLinks.map((link) => (
+          <a href={link.href} class="nav-link">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
     <div class="bar__right">
-      <a
-        href={helpLink.href}
-        class="nav-link nav-link--wide"
-        aria-current={Astro.url.pathname.startsWith(helpLink.href) ? "page" : undefined}
-      >
-        {helpLink.label}
-      </a>
       <a href={APP_URL} class="nav-link nav-link--wide">{t("nav.login")}</a>
       <a
         href={switchHref}
@@ -80,31 +71,34 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
         <Icon name="lucide:x" class="bar__menu-close" aria-hidden="true" />
       </button>
     </div>
-  </div>
 
-  <div id="mobile-menu" class="sheet" data-menu hidden>
-    <nav class="wrap sheet__inner" aria-label={t("nav.sections")}>
-      {
-        primaryNavLinks.map((link) => (
-          <a href={link.href} class="sheet__link" data-menu-link>
-            {link.label}
-          </a>
-        ))
-      }
-      <a href={helpLink.href} class="sheet__link" data-menu-link>{helpLink.label}</a>
-      <a href={APP_URL} class="sheet__link" data-menu-link>
-        {t("nav.login")}
-        <Icon name="lucide:arrow-up-right" aria-hidden="true" />
-      </a>
-      <div class="sheet__foot">
-        <span>{t("nav.language")}</span>
-        <a href={switchHref} hreflang={otherLang} lang={otherLang} class="sheet__lang" data-lang-switch={otherLang}>
-          {otherLang === "fr" ? "Français" : "English"}
+    <div id="mobile-menu" class="sheet" data-menu hidden>
+      <nav class="sheet__inner" aria-label={t("nav.sections")}>
+        {
+          primaryNavLinks.map((link) => (
+            <a href={link.href} class="sheet__link" data-menu-link>
+              {link.label}
+            </a>
+          ))
+        }
+        <a href={helpLink.href} class="sheet__link" data-menu-link>{helpLink.label}</a>
+        <a href={APP_URL} class="sheet__link" data-menu-link>
+          {t("nav.login")}
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
         </a>
-      </div>
-    </nav>
+        <div class="sheet__foot">
+          <span>{t("nav.language")}</span>
+          <a href={switchHref} hreflang={otherLang} lang={otherLang} class="sheet__lang" data-lang-switch={otherLang}>
+            {otherLang === "fr" ? "Français" : "English"}
+          </a>
+        </div>
+      </nav>
+    </div>
   </div>
 </header>
+
+<!-- The bar floats over the page: this keeps the first section clear of it. -->
+<div class="bar-spacer" aria-hidden="true"></div>
 
 <script>
   // The mobile menu: a panel under the bar, toggled by the menu button.
@@ -136,75 +130,80 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
 </script>
 
 <style>
-  /* A full-width bar, white with a hairline, like the app's own top bar:
-     the wordmark and the section links on the left, the way in on the right. */
   .bar {
-    position: sticky;
-    top: 0;
+    --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+    position: fixed;
     z-index: var(--z-sticky-nav);
-    background: #fff;
-    border-bottom: 1px solid oklch(0.929 0.013 255.508);
+    top: 12px;
+    left: calc(var(--edge) - 12px);
+    right: calc(var(--edge) - 12px);
   }
+
+  .bar-spacer {
+    height: var(--nav-height);
+  }
+
   .bar__inner {
-    display: flex;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    min-height: var(--nav-height);
+    height: 52px;
+    padding: 0 10px 0 12px;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.8);
+    backdrop-filter: saturate(1.4) blur(18px);
+    -webkit-backdrop-filter: saturate(1.4) blur(18px);
   }
-  .bar__left,
-  .bar__right {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
+
+  .bar__brand :global(a span) {
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
-  .bar__right {
-    gap: var(--space-md);
-  }
+
   .bar__links {
     display: none;
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  .bar__right {
+    display: flex;
     align-items: center;
-    gap: var(--space-md);
-    padding-left: var(--space-md);
-    border-left: 1px solid oklch(0.929 0.013 255.508);
+    justify-content: flex-end;
+    gap: 2px;
+  }
+
+  .bar__right .btn {
+    margin-left: 6px;
   }
 
   .nav-link {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
-    font-size: var(--text-sm);
-    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
     color: var(--color-ink-2);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 8px;
     transition:
-      color var(--dur-short) var(--ease-out),
-      text-decoration-color var(--dur-short) var(--ease-out);
+      color 0.3s var(--ease-out),
+      background-color 0.3s var(--ease-out);
   }
 
   .nav-link:hover {
     color: var(--color-ink);
   }
 
-  .nav-link:active {
-    color: var(--color-accent);
-  }
-
   .nav-link:focus-visible {
     outline: 2px solid var(--color-focus);
-    outline-offset: 4px;
-    border-radius: 2px;
-    transition: none;
+    outline-offset: 2px;
   }
 
-  /* The current section (nav-active.ts) or the current page. */
   .nav-link[data-active],
   .nav-link[aria-current="page"] {
     color: var(--color-ink);
-    text-decoration-color: var(--color-accent);
+    background: rgb(0 0 0 / 0.045);
   }
 
   .nav-link--wide {
@@ -212,16 +211,16 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
   }
 
   .nav-link--lang {
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
   }
 
-  /* Below 60rem, the menu button; the language moves into the menu. */
   .bar__menu {
     display: inline-flex;
-    width: 44px;
-    height: 44px;
-    margin-right: -10px;
+    width: 36px;
+    height: 36px;
+    margin-left: 4px;
     align-items: center;
     justify-content: center;
     border-radius: 10px;
@@ -229,17 +228,12 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
   }
 
   .bar__menu:active {
-    background: #f1f5f9;
-  }
-
-  .bar__menu:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: -2px;
+    background: var(--color-paper-2);
   }
 
   .bar__menu :global(svg) {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 
   .bar__menu-close,
@@ -252,21 +246,24 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
   }
 
   @media (max-width: 59.99rem) {
+    .bar__inner {
+      grid-template-columns: 1fr auto;
+    }
     .nav-link--lang {
       display: none;
     }
   }
 
-  /* The panel: under the bar, full width, large rows for the thumb. */
   .sheet {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 8px);
     left: 0;
     right: 0;
-    border-bottom: 1px solid oklch(0.929 0.013 255.508);
+    padding: 8px 16px 12px;
+    border-radius: 16px;
     background: #fff;
-    box-shadow: 0 24px 40px -24px rgb(15 23 42 / 0.35);
-    animation: sheet-in var(--dur-short, 160ms) var(--ease-out, ease-out);
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.22), 0 0 0 1px var(--color-rule);
+    animation: sheet-in 0.3s var(--ease-out);
   }
 
   .sheet[hidden] {
@@ -276,28 +273,23 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
   .sheet__inner {
     display: flex;
     flex-direction: column;
-    padding-block: var(--space-sm) var(--space-md);
   }
 
   .sheet__link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 52px;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 18px;
-    font-weight: 700;
+    min-height: 50px;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 16px;
+    font-weight: 500;
     color: var(--color-ink);
   }
 
-  .sheet__link:active {
-    color: var(--color-accent);
-  }
-
   .sheet__link :global(svg) {
-    width: 18px;
-    height: 18px;
-    color: #94a3b8;
+    width: 16px;
+    height: 16px;
+    color: var(--color-muted);
   }
 
   .sheet__foot {
@@ -305,18 +297,19 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
     align-items: center;
     justify-content: space-between;
     min-height: 52px;
-    font-size: 15px;
-    color: #64748b;
+    font-size: 14px;
+    color: var(--color-ink-2);
   }
 
   .sheet__lang {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid #e2e8f0;
+    height: 32px;
+    padding: 0 13px;
     border-radius: 999px;
-    font-weight: 700;
+    background: var(--color-paper-2);
+    font-size: 13px;
+    font-weight: 500;
     color: var(--color-ink);
   }
 
@@ -346,7 +339,6 @@ const switchHref = translatePath(Astro.url.pathname, otherLang);
     .nav-link {
       transition: none;
     }
-
     .sheet {
       animation: none;
     }

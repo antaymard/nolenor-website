@@ -1,0 +1,177 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Paint from "@/components/home2/Paint.astro";
+import type { PaintingKey } from "@/lib/paintings";
+import { getLang } from "@/i18n";
+import iterEn from "@/assets/img/home/s03b-creer-iterations-en.webp";
+import iterFr from "@/assets/img/home/s03b-creer-iterations-fr.webp";
+import joinEn from "@/assets/img/home/s07-se-concentrer-en.webp";
+import joinFr from "@/assets/img/home/s07-se-concentrer-fr.webp";
+import withEn from "@/assets/img/home/s03c-guider-voix-en.webp";
+import withFr from "@/assets/img/home/s03c-guider-voix-fr.webp";
+
+const lang = getLang(Astro.currentLocale);
+const fr = lang === "fr";
+
+type Row = {
+  icon: string;
+  tag: string;
+  title: string;
+  body: string;
+  note?: string;
+  img: ImageMetadata;
+  alt: string;
+  paint: PaintingKey;
+  at: string;
+};
+
+/*
+ * Why a canvas, for working with AI: three rows, text on one side and a
+ * painted card with the real screen on the other, alternating. The same
+ * rhythm as a feature page that explains one thing at a time.
+ */
+const rows: Row[] = [
+  {
+    icon: "lucide:shapes",
+    tag: fr ? "Un espace libre" : "A free space",
+    title: fr ? "Posez en vrac. La structure vient quand elle sert." : "Drop things anywhere. Structure comes when it helps.",
+    body: fr
+      ? "Essayez, ratez, recommencez : chaque version reste sur le canvas, à côté de la remarque qui l’a fait évoluer. Rien à ranger d’abord, rien ne se perd ensuite."
+      : "Try, miss, try again: every version stays on the canvas, next to the note that moved it on. Nothing to file first, nothing lost afterwards.",
+    img: fr ? iterFr : iterEn,
+    alt: fr ? "Quatre versions d’un key art côte à côte, chacune avec la remarque qui a mené à la suivante." : "Four versions of a key art side by side, each with the note that led to the next.",
+    paint: "argenteuil",
+    at: "30% 50%",
+  },
+  {
+    icon: "lucide:hand",
+    tag: fr ? "Copilote" : "Copilot",
+    title: fr ? "Vous travaillez. L’IA s’invite." : "You work. The AI joins in.",
+    body: fr
+      ? "Le canvas est d’abord le vôtre. Nolë vient en copilote sur ce que vous faites, par petites étapes visibles, au lieu de tout faire passer par un chat."
+      : "The canvas is yours first. Nolë comes in as a copilot on what you are doing, in small visible steps, instead of everything going through a chat.",
+    note: fr ? "Plus de pavés générés à relire, ni de livrables perdus dans un fil." : "No more walls of generated text, no more deliverables lost in a thread.",
+    img: fr ? joinFr : joinEn,
+    alt: fr ? "Le panneau de Nolë à côté d’un canvas : une chaise détourée, un extrait de contrat et un devis corrigé, faits à la demande." : "Nolë’s panel beside a canvas: a cut-out chair, a contract extract and a corrected quote, made on request.",
+    paint: "springtime",
+    at: "30% 30%",
+  },
+  {
+    icon: "lucide:audio-lines",
+    tag: fr ? "Dans le flow" : "In the flow",
+    title: fr ? "Pas de réponse à lire. Nolë travaille sous vos yeux." : "No answer to read. Nolë works in front of you.",
+    body: fr
+      ? "Vous vérifiez les résultats au fil de l’eau et vous la recadrez à la voix, sans rien interrompre. Maintenez Alt, parlez, relâchez."
+      : "You check results as they come and steer it by voice, without stopping anything. Hold Alt, talk, let go.",
+    img: fr ? withFr : withEn,
+    alt: fr ? "Nolë génère des pistes de key art sur le canvas pendant que l’utilisateur dicte une correction." : "Nolë generates key-art drafts on the canvas while the user dictates a correction.",
+    paint: "magpie",
+    at: "70% 60%",
+  },
+];
+---
+
+<section id="why" class="block why" aria-label={fr ? "Pourquoi un canvas" : "Why a canvas"}>
+  {
+    rows.map((r, i) => (
+      <article class:list={["split", i % 2 === 1 && "split--flip"]}>
+        <div class="split__txt">
+          <span class="tag"><Icon name={r.icon} />{r.tag}</span>
+          <h2 class="h-split">{r.title}</h2>
+          <p class="split__body">{r.body}</p>
+          {r.note && <p class="split__note"><Icon name="lucide:check" />{r.note}</p>}
+        </div>
+        <div class="pcard split__card">
+          <Paint name={r.paint} at={r.at} sizes="(min-width: 60rem) 640px, 100vw" />
+          <div class="window split__win">
+            <Image src={r.img} alt={r.alt} widths={[800, 1280, 1920]} sizes="(min-width: 60rem) 560px, 90vw" />
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .why {
+    display: grid;
+    gap: 112px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 64px;
+  }
+
+  .split--flip .split__txt {
+    order: 2;
+  }
+
+  .split__txt {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    max-width: 460px;
+  }
+
+  .split--flip .split__txt {
+    justify-self: end;
+  }
+
+  .split__body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
+
+  .split__note {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-ink);
+  }
+
+  .split__note :global(svg) {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    margin-top: 3px;
+    color: var(--color-success);
+  }
+
+  .split__card {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: 9% 7%;
+  }
+
+  .split__win {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 60rem) {
+    .why {
+      gap: 80px;
+    }
+    .split {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .split--flip .split__txt {
+      order: 0;
+      justify-self: start;
+    }
+    .split__card {
+      aspect-ratio: auto;
+      padding: 28px 16px;
+    }
+  }
+</style>
