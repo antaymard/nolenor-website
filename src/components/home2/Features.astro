@@ -107,19 +107,19 @@ const cards: Card[] = [
 
 const copy = {
   tag: fr ? "Fonctionnalités" : "Features",
-  title: fr ? "Plus qu’un tableau blanc, sans rien à assembler." : "More than a whiteboard, with nothing to assemble.",
-  dek: fr ? "Ce que fait un canvas Nolënor dès le premier jour, avec sa propre interface." : "What a Nolënor canvas does from day one, with its own interface.",
+  title: fr ? "Ce que vous posez sur un canvas." : "What you can put on a canvas.",
+  dek: fr ? "Faites défiler : chaque carte est un vrai écran de Nolënor." : "Scroll through: every card is a real Nolënor screen.",
   prev: fr ? "Précédent" : "Previous",
   next: fr ? "Suivant" : "Next",
 };
 ---
 
 <section id="features" class="feats" aria-labelledby="feats-title" data-rail>
-  <div class="feats__head block">
-    <div class="head" style="margin:0">
-      <span class="tag"><Icon name="lucide:sparkles" />{copy.tag}</span>
-      <h2 id="feats-title" class="h-sec">{copy.title}</h2>
-      <p class="dek">{copy.dek}</p>
+  <div class="feats__head k-block">
+    <div class="k-head" style="margin:0">
+      <span class="k-tag"><Icon name="lucide:sparkles" />{copy.tag}</span>
+      <h2 id="feats-title" class="k-title">{copy.title}</h2>
+      <p class="k-dek">{copy.dek}</p>
     </div>
     <div class="feats__nav">
       <button type="button" class="arrow" aria-label={copy.prev} data-rail-prev><Icon name="lucide:arrow-left" /></button>
@@ -131,14 +131,14 @@ const copy = {
     {
       cards.map((c, i) => (
         <li class="slide">
-          <div class="pcard slide__card">
+          <div class="k-pcard slide__card">
             <Paint name={c.paint} at={c.at} zoom={1.6} sizes="360px" />
             <span class="chip">
               <Icon name={c.icon} />
               {c.label}
               <span class="chip__n">{i + 1}/{cards.length}</span>
             </span>
-            <div class="window slide__win">
+            <div class="k-window slide__win">
               <Image
                 src={c.img}
                 alt={c.alt}
@@ -191,10 +191,11 @@ const copy = {
   .arrow {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-rule);
     border-radius: 999px;
-    background: var(--color-paper-2);
+    background: var(--color-paper-3);
     color: var(--color-ink);
     transition:
       background-color 0.3s var(--ease-out),
@@ -202,7 +203,8 @@ const copy = {
   }
 
   .arrow:hover {
-    background: var(--color-fill-2);
+    border-color: var(--color-rule-2);
+    box-shadow: 0 2px 8px rgb(15 23 42 / 0.08);
   }
 
   .arrow:disabled {
@@ -253,8 +255,8 @@ const copy = {
     background: rgb(255 255 255 / 0.92);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    font-size: 12.5px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 700;
     color: var(--color-ink);
   }
 
@@ -268,6 +270,7 @@ const copy = {
     border-radius: 999px;
     background: var(--color-paper-2);
     font-size: 11px;
+    font-weight: 600;
     color: var(--color-ink-2);
     font-variant-numeric: tabular-nums;
   }
@@ -287,13 +290,13 @@ const copy = {
 
   .slide__cap {
     margin: 14px 2px 0;
-    font-size: 13px;
+    font-size: var(--text-sm);
     color: var(--color-ink-2);
     text-wrap: pretty;
   }
 
   .slide__cap b {
-    font-weight: 500;
+    font-weight: 700;
     color: var(--color-ink);
   }
 

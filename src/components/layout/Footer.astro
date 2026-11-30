@@ -31,7 +31,7 @@ const groups = [
 <footer class="foot">
   <div class="foot__card">
     <div class="foot__brand">
-      <Logo iconClass="h-6 w-6 text-foreground" textClass="text-[14px]" />
+      <Logo iconClass="h-7 w-7 text-foreground" textClass="text-lg" />
       <p>{TAGLINE[lang]}</p>
     </div>
 
@@ -71,7 +71,7 @@ const groups = [
           required
           placeholder={t("footer.updates.placeholder")}
         />
-        <button type="submit" class="btn">{t("footer.updates.submit")}</button>
+        <button type="submit" class="btn btn--sm">{t("footer.updates.submit")}</button>
       </form>
       <p id="wishlist-form-message" class="foot__status" role="status" aria-live="polite"></p>
     </div>
@@ -95,7 +95,7 @@ const groups = [
   .foot {
     --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
     padding: 24px var(--edge) 0;
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 
   .foot__card {
@@ -103,8 +103,9 @@ const groups = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 24px;
     padding: 32px;
-    border-radius: 22px;
-    background: var(--color-paper-2);
+    border: 1px solid var(--color-rule);
+    border-radius: 28px;
+    background: var(--color-paper-3);
   }
 
   .foot__brand,
@@ -121,8 +122,8 @@ const groups = [
   .foot h2 {
     margin: 0 0 10px;
     font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: var(--text-sm);
+    font-weight: 700;
     letter-spacing: 0;
     color: var(--color-ink);
   }
@@ -164,12 +165,11 @@ const groups = [
     min-width: 0;
     height: 40px;
     padding-inline: 16px;
-    border: 0;
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: inset 0 0 0 1px var(--color-rule);
+    border: 1px solid var(--color-rule-2);
+    border-radius: var(--radius-inner);
+    background: var(--color-paper-3);
     color: var(--color-ink);
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 
   .foot__form input::placeholder {
@@ -182,7 +182,7 @@ const groups = [
   }
 
   .foot__form input[aria-invalid="true"] {
-    box-shadow: inset 0 0 0 1px var(--color-error);
+    border-color: var(--color-error);
   }
 
   .foot__status {

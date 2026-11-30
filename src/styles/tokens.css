@@ -1,38 +1,45 @@
-/* Design tokens, by role. Plain :root, not @theme: the scale below must not
-   replace Tailwind's text-sm / text-lg steps, which the other pages lean on. */
+/*
+ * The system, by role. Colours are the brand's own three (cream, indigo
+ * ink, indigo) plus the highlight gold, converted to OKLCH from the hex
+ * values global.css used to hold; every neutral between them is derived
+ * on the same hues so nothing introduces a new one.
+ *
+ * Plain :root, not @theme: the scale below must not replace Tailwind's
+ * text-sm / text-lg steps, which the other pages still lean on.
+ */
+/*
+ * The system, by role, taken from the product's own theme (src/index.css in
+ * the app repo): white surfaces on a slate-50 shell, slate text, the brand
+ * indigo #505785, the highlight yellow, Nunito throughout. The site should
+ * look like the place you land in when you click "Open a canvas".
+ *
+ * Plain :root, not @theme: the scale below must not replace Tailwind's
+ * text-sm / text-lg steps, which the other pages still lean on.
+ */
 :root {
-  /*
-   * Quiet monochrome, after the art direction of a small native app's site:
-   * white paper, near-black ink, warm greys for fills, and paintings
-   * (public-domain, French plein-air) doing all the colour work. The brand
-   * indigo stays in the logo and in the app screenshots, not in the chrome.
-   */
-  --color-paper: #ffffff;
-  --color-paper-2: #f5f5f4; /* fill: cards, soft buttons, tags */
-  --color-paper-3: #ffffff; /* surface */
-  --color-fill-2: #ecebe9; /* hover fill, kbd */
-  --color-ink: #0b0b0b;
-  --color-ink-2: rgb(0 0 0 / 0.52);
-  --color-muted: rgb(0 0 0 / 0.42);
-  --color-rule: rgb(23 23 23 / 0.09);
-  --color-rule-2: rgb(23 23 23 / 0.16);
-  --color-accent: #0b0b0b; /* buttons are ink pills */
-  --color-accent-2: #262626;
-  --color-accent-ink: #ffffff;
-  --color-accent-ink-2: rgb(255 255 255 / 0.72);
-  --color-brand: #505785; /* the app's indigo, for the odd accent */
+  --color-paper: oklch(0.984 0.003 247.858); /* slate-50, the app's shell */
+  --color-paper-2: oklch(0.968 0.007 247.896); /* slate-100, the app's muted */
+  --color-paper-3: oklch(1 0 0); /* surface: cards, nodes, panels */
+  --color-ink: oklch(0.208 0.042 265.755); /* slate-900 */
+  --color-ink-2: oklch(0.446 0.043 257.281); /* slate-600 */
+  --color-muted: oklch(0.554 0.046 257.417); /* slate-500, the app's muted-foreground */
+  --color-rule: oklch(0.929 0.013 255.508); /* slate-200, the app's border */
+  --color-rule-2: oklch(0.869 0.022 252.894); /* slate-300 */
+  --color-accent: oklch(0.471 0.075 276.514); /* #505785, the brand */
+  --color-accent-2: oklch(0.41 0.075 276.514);
+  --color-accent-ink: oklch(0.984 0.003 247.858);
+  --color-accent-ink-2: oklch(0.87 0.03 276);
   --color-highlight: oklch(0.852 0.199 91.936);
-  --color-focus: #2f6bff;
-  --color-error: #b23a28;
-  --color-success: #167a3e;
-  --color-shade: rgb(0 0 0 / 0.05);
-  --color-shadow: rgb(0 0 0 / 0.14);
-  --color-dot: #e2e2e0;
+  --color-focus: oklch(0.55 0.15 276);
+  --color-error: oklch(0.577 0.245 27.325);
+  --color-success: oklch(0.6 0.15 150);
+  --color-shade: oklch(0.208 0.042 265.755 / 0.06);
+  --color-shadow: oklch(0.208 0.042 265.755 / 0.18);
+  --color-dot: oklch(0.869 0.022 252.894);
 
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --weight-display: 500;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-georgia: Georgia, "Times New Roman", serif; /* the screenshots' page titles */
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --weight-display: 700;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
@@ -43,10 +50,10 @@
   --text-section: clamp(1.625rem, 1.2vw + 1.1rem, 2.5rem);
   --text-title: clamp(1.125rem, 0.4vw + 0.95rem, 1.375rem);
   --text-lead: clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem);
-  --tracking-display: -0.025em;
+  --tracking-display: -0.02em;
 
-  --radius-card: 22px;
-  --radius-inner: 14px;
+  --radius-card: 12px;
+  --radius-inner: 10px;
   --radius-pill: 999px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -67,13 +74,13 @@
   --space-3xl: 96px;
   --space-4xl: 144px;
 
-  --container: 1248px;
-  --gutter: 24px;
+  --container: 1200px;
+  --gutter: 64px;
   --gap-columns: 32px;
   --section-gap-s: 136px;
   --section-gap: 168px;
   --section-gap-l: 176px;
-  --nav-height: 76px;
+  --nav-height: 72px;
 
   --z-base: 1;
   --z-raised: 10;

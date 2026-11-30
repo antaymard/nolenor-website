@@ -1,226 +1,114 @@
 /*
- * The home page's shared primitives. Each section keeps its own layout in a
- * scoped <style>; what several of them share lives here.
+ * Shared pieces for the home sections that came from the V2 exploration
+ * (features rail, comparison, closing bento) and the footer bento, set in
+ * the V1 system: Nunito, indigo, slate. Prefixed k- so nothing collides
+ * with Tailwind utilities (.block) or the V1 components.
  *
- *   --edge   the page's left/right inset: the gutter, or the margin that
- *            centres a --container-wide column, whichever is larger.
+ *   --edge   the page's inset: the gutter, or the margin that centres a
+ *            --container column, whichever is larger.
  */
 :root {
   --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
-  --r: 22px;
+  --k-r: 20px;
 }
 
-.home {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--color-ink);
+.k-block {
+  padding: var(--section-gap-s) var(--edge) 0;
 }
 
-/* A section: generous air above, content between the page edges. */
-.block {
-  padding: 128px var(--edge) 0;
-}
-
-@media (max-width: 40rem) {
-  .block {
-    padding-top: 88px;
-  }
-}
-
-/* Section head: a tag, the title, a grey one-liner. */
-.head {
+.k-head {
   display: grid;
   justify-items: start;
-  gap: 14px;
-  margin-bottom: 32px;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 
-.head--center {
-  justify-items: center;
-  text-align: center;
-}
-
-.h-sec {
+.k-title {
   margin: 0;
-  max-width: 620px;
-  font-size: 28px;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--weight-display);
   line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
   text-wrap: balance;
 }
 
-.h-split {
+.k-dek {
   margin: 0;
-  font-size: 32px;
-  line-height: 1.15;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-@media (max-width: 40rem) {
-  .h-sec {
-    font-size: 24px;
-  }
-  .h-split {
-    font-size: 26px;
-  }
-}
-
-.dek {
-  margin: -6px 0 0;
-  max-width: 540px;
-  font-size: 14px;
+  max-width: 560px;
+  font-size: var(--text-lead);
   color: var(--color-ink-2);
 }
 
-/* The small grey label above a title. */
-.tag {
+/* The small label above a title, as the app draws its pills. */
+.k-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 10px 4px 8px;
-  border-radius: 6px;
-  background: var(--color-paper-2);
-  font-size: 12px;
-  font-weight: 500;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: var(--color-paper-3);
+  font-size: 13px;
+  font-weight: 700;
   color: var(--color-ink-2);
 }
 
-.tag svg {
-  width: 13px;
-  height: 13px;
-  color: var(--color-ink);
+.k-tag svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-accent);
 }
 
-.tag--glass {
-  background: rgb(255 255 255 / 0.16);
-  color: #fff;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.tag--glass svg {
-  color: #fff;
-}
-
-.fine {
+.k-fine {
   margin: 0;
-  font-size: 12px;
-  color: var(--color-ink-2);
-  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
 }
 
-/* "Learn more" link with an arrow that moves on hover. */
-.more {
+.k-more {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-accent);
 }
 
-.more svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.4s var(--ease-out);
+.k-more svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--dur-long) var(--ease-out);
 }
 
-.more:hover svg {
+.k-more:hover svg {
   transform: translateX(3px);
 }
 
-.home kbd {
-  font: inherit;
-  font-size: 0.92em;
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: var(--color-fill-2);
-  color: var(--color-ink);
-  white-space: nowrap;
-}
-
-/* An app window: the screenshot or clip, on white, with soft corners. */
-.window {
+/* An app window laid over a painting. */
+.k-window {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   background: #fff;
   border-radius: 12px;
   box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.04),
-    0 30px 60px -20px rgb(0 0 0 / 0.35);
+    0 0 0 1px rgb(15 23 42 / 0.06),
+    0 30px 60px -20px rgb(15 23 42 / 0.4);
 }
 
-.window > img,
-.window > video,
-.window > picture img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* A painted card: a painting, and the product window laid over it. */
-.pcard {
+/* A painted card: the painting fills it, everything else sits on top. */
+.k-pcard {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border-radius: var(--r);
+  border-radius: var(--k-r);
   background: #c9cfc4;
 }
 
-/* Painting frames get a slight, even grade so screenshots read on top. */
-.pcard::after,
-.pframe::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: rgb(0 0 0 / 0.04);
-}
-
-.pcard > :not(.paint),
-.pframe > :not(.paint) {
+.k-pcard > :not(.paint) {
   position: relative;
   z-index: 1;
-}
-
-/* Entry motion: soft rise as a block enters. */
-@keyframes rise {
-  from {
-    opacity: 0.35;
-    transform: translateY(10px);
-  }
-}
-
-.in-1,
-.in-2,
-.in-3,
-.in-4 {
-  animation: rise 0.9s var(--ease-out) both;
-}
-.in-2 { animation-delay: 0.06s; }
-.in-3 { animation-delay: 0.12s; }
-.in-4 { animation-delay: 0.18s; }
-
-@keyframes rise-frame {
-  from {
-    opacity: 0.5;
-    transform: translateY(18px) scale(0.985);
-  }
-}
-
-.in-frame {
-  animation: rise-frame 1.2s var(--ease-out) 0.16s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .in-1, .in-2, .in-3, .in-4, .in-frame {
-    animation: none;
-  }
 }

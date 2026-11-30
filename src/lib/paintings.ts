@@ -15,8 +15,6 @@ export const PAINTINGS = {
   springtime: { title: "Springtime", artist: "Claude Monet", year: "1872" },
   magpie: { title: "The Magpie", artist: "Claude Monet", year: "1868–69" },
   victoire: { title: "Mont Sainte-Victoire", artist: "Paul Cézanne", year: "c. 1902–06" },
-  flood: { title: "Flood at Port-Marly", artist: "Alfred Sisley", year: "1872" },
-  argenteuil: { title: "Regattas at Argenteuil", artist: "Claude Monet", year: "c. 1872" },
   poppies: { title: "Poppy Field", artist: "Claude Monet", year: "1873" },
 } satisfies Record<string, Painting>;
 

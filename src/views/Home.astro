@@ -1,44 +1,47 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Hero from "@/components/home2/Hero.astro";
+import Hero from "@/components/home/Hero.astro";
+import Bet from "@/components/home/Bet.astro";
+import Depth from "@/components/home/Depth.astro";
+import AiModes from "@/components/home/AiModes.astro";
+import UseCases from "@/components/home/UseCases.astro";
+import Pricing from "@/components/home/Pricing.astro";
 import Features from "@/components/home2/Features.astro";
-import More from "@/components/home2/More.astro";
-import AiBand from "@/components/home2/AiBand.astro";
-import Why from "@/components/home2/Why.astro";
 import Compare from "@/components/home2/Compare.astro";
-import UseCases from "@/components/home2/UseCases.astro";
-import Pricing from "@/components/home2/Pricing.astro";
 import Closing from "@/components/home2/Closing.astro";
 import "@/styles/home.css";
 
-// The landing page (V2): a quiet, monochrome page where public-domain
-// paintings carry the colour, and every product screen sits in a window
-// laid over one.
+// The landing page (V1), in the order of the brief ("Site vitrine V1 :
+// premier jet" on the Go To Market canvas): the promise and the
+// pages-to-canvas slider; what a canvas can do besides brainstorming; the
+// AI switch, off then on; the pain, the bet and its
+// two proofs; five use cases, one tab each in a window; the
+// price and its commitments.
 //
-//   Hero       one sentence, two pills, the app playing on a painting
-//   Features   a rail of painted cards (#features)
-//   More       six smaller things, each with a small mock
-//   AiBand     full-bleed painting, the AI switch (#ai)
-//   Why        three split rows: why a canvas, with AI (#why)
-//   Compare    point by point against chat, whiteboards, nested pages
-//   UseCases   three personas, two painted cards each (#use-cases)
-//   Pricing    the sage band (#pricing)
-//   Closing    the last word, then the footer
+// One button for the whole page, "Open a canvas" (hero and pricing band).
+// Everything else is a link.
 //
-// The anchors are the ones src/data/nav.ts points at. The V1 sections are
-// still in src/components/home, unplugged.
+// Anchors: #why, #compare, #use-cases and #pricing are the four ids
+// src/data/nav.ts points at (in both languages: anchors are never
+// translated). Moving or renaming a section here means updating that file.
+//
+// Kept from the V2 exploration (src/components/home2, src/styles/home.css):
+// the features rail of painted cards, the comparison with Miro, Notion and
+// ChatGPT / Claude (#compare), and the closing bento above the footer bento.
+// The paintings are public-domain works in src/assets/paint.
+//
+// The previous page's sections are still in src/components/sections,
+// unplugged.
 ---
 
-<Layout>
-  <div class="home">
-    <Hero />
-    <Features />
-    <More />
-    <AiBand />
-    <Why />
-    <Compare />
-    <UseCases />
-    <Pricing />
-    <Closing />
-  </div>
+<Layout canvas>
+  <Hero />
+  <Depth />
+  <Features />
+  <AiModes />
+  <Bet />
+  <Compare />
+  <UseCases />
+  <Pricing />
+  <Closing />
 </Layout>

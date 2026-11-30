@@ -6,67 +6,83 @@ const lang = getLang(Astro.currentLocale);
 const fr = lang === "fr";
 
 /*
- * Point by point, against the three kinds of tool people use for a project
- * today. Categories, not brands: each has its exceptions, which is what
- * "partly" is for. Y = yes, P = partly, N = no.
+ * Point by point, against the three tools people actually stitch together
+ * for a project: Miro for the board, Notion for the docs and databases,
+ * ChatGPT or Claude for the AI. Y = yes, P = partly (a hint says how),
+ * N = no.
+ *
+ * KEEP THIS HONEST: each mark is a claim about a named product. Check it
+ * against that product's current documentation before changing it, and
+ * update COMPARED_ON below when you do.
  */
 type Mark = "Y" | "P" | "N";
+type Cell = Mark | [Mark, string];
 
-const cols = fr
-  ? [{ name: "Nolënor", sub: "Canvas" }, { name: "Chat IA", sub: "Assistants" }, { name: "Tableau blanc", sub: "Whiteboards" }, { name: "Pages imbriquées", sub: "Wikis, docs" }]
-  : [{ name: "Nolënor", sub: "Canvas" }, { name: "AI chat", sub: "Assistants" }, { name: "Whiteboard", sub: "Boards" }, { name: "Nested pages", sub: "Wikis, docs" }];
+const COMPARED_ON = { fr: "novembre 2026", en: "November 2026" };
 
-const rows: [string, Mark[], string?][] = fr
+const cols = [
+  { name: "Nolënor", sub: fr ? "Canvas" : "Canvas" },
+  { name: "Miro", sub: fr ? "Tableau blanc" : "Whiteboard" },
+  { name: "Notion", sub: fr ? "Pages et bases" : "Pages and databases" },
+  { name: "ChatGPT / Claude", sub: fr ? "Assistant IA" : "AI assistant" },
+];
+
+const rows: [string, Cell[]][] = fr
   ? [
-      ["Tout le projet sous les yeux", ["Y", "N", "Y", "N"]],
-      ["Du détail en profondeur", ["Y", "N", "N", "Y"], "Sous-canvas"],
-      ["Bases de données et vues", ["Y", "N", "P", "Y"]],
-      ["Chiffres qui se calculent seuls", ["Y", "N", "N", "P"]],
-      ["Mini-apps branchées sur vos outils", ["Y", "P", "N", "P"]],
-      ["Fonctionne pleinement sans IA", ["Y", "N", "Y", "Y"]],
-      ["L’IA travaille sur vos documents", ["Y", "P", "P", "P"], "Sous vos yeux"],
-      ["Les livrables restent rangés", ["Y", "N", "P", "Y"]],
-      ["Recherche dans PDF et audio", ["Y", "P", "N", "P"]],
-      ["Historique des versions", ["Y", "N", "P", "Y"]],
-      ["Export ouvert", ["Y", "P", "P", "P"], "Markdown, JSON"],
+      ["Tout le projet sur un canvas infini", ["Y", "Y", "N", "N"]],
+      ["Descendre dans le détail, puis remonter", [["Y", "Sous-canvas"], "N", ["Y", "Pages imbriquées"], "N"]],
+      ["Bases de données et vues", [["Y", "Table, kanban, calendrier…"], ["P", "Tableaux simples"], "Y", "N"]],
+      ["Chiffres qui se calculent seuls", [["Y", "Sur le canvas"], "N", ["Y", "Formules"], "N"]],
+      ["Tableaux de bord branchés sur vos outils", [["Y", "Mini-apps"], ["P", "Intégrations"], ["P", "Intégrations"], ["P", "Dans le chat"]]],
+      ["Fonctionne pleinement sans IA", ["Y", "Y", "Y", "N"]],
+      ["L’IA travaille directement dans votre espace", [["Y", "Sous vos yeux"], "P", "P", ["P", "Dans un fil"]]],
+      ["Historique des versions", ["Y", "Y", "Y", "N"]],
+      ["Collaboration en temps réel", ["Y", "Y", "Y", "P"]],
+      ["Export ouvert", [["Y", "Markdown, JSON"], ["P", "PDF, image, CSV"], ["Y", "Markdown, CSV"], "P"]],
     ]
   : [
-      ["The whole project in view", ["Y", "N", "Y", "N"]],
-      ["Detail in depth", ["Y", "N", "N", "Y"], "Sub-canvases"],
-      ["Databases and views", ["Y", "N", "P", "Y"]],
-      ["Numbers that compute themselves", ["Y", "N", "N", "P"]],
-      ["Mini-apps wired to your tools", ["Y", "P", "N", "P"]],
-      ["Works fully without AI", ["Y", "N", "Y", "Y"]],
-      ["AI works on your documents", ["Y", "P", "P", "P"], "In front of you"],
-      ["Deliverables stay filed", ["Y", "N", "P", "Y"]],
-      ["Search inside PDFs and audio", ["Y", "P", "N", "P"]],
-      ["Version history", ["Y", "N", "P", "Y"]],
-      ["Open export", ["Y", "P", "P", "P"], "Markdown, JSON"],
+      ["The whole project on an infinite canvas", ["Y", "Y", "N", "N"]],
+      ["Go down into the detail, then back up", [["Y", "Sub-canvases"], "N", ["Y", "Nested pages"], "N"]],
+      ["Databases and views", [["Y", "Table, kanban, calendar…"], ["P", "Simple tables"], "Y", "N"]],
+      ["Numbers that compute themselves", [["Y", "On the canvas"], "N", ["Y", "Formulas"], "N"]],
+      ["Dashboards wired to your tools", [["Y", "Mini-apps"], ["P", "Integrations"], ["P", "Integrations"], ["P", "In the chat"]]],
+      ["Works fully without AI", ["Y", "Y", "Y", "N"]],
+      ["AI works right in your workspace", [["Y", "In front of you"], "P", "P", ["P", "In a thread"]]],
+      ["Version history", ["Y", "Y", "Y", "N"]],
+      ["Real-time collaboration", ["Y", "Y", "Y", "P"]],
+      ["Open export", [["Y", "Markdown, JSON"], ["P", "PDF, image, CSV"], ["Y", "Markdown, CSV"], "P"]],
     ];
 
 const legend: Record<Mark, string> = fr ? { Y: "Oui", P: "En partie", N: "Non" } : { Y: "Yes", P: "Partly", N: "No" };
 const icon: Record<Mark, string> = { Y: "lucide:check", P: "lucide:minus", N: "lucide:x" };
+const cell = (c: Cell): [Mark, string | undefined] => (Array.isArray(c) ? c : [c, undefined]);
 
 const t = {
   tag: fr ? "Comparer" : "Compare",
-  title: fr ? "Les outils qu’on assemble pour un projet, point par point." : "The tools people stitch together for a project, point by point.",
-  first: fr ? "Comparer" : "Compare",
-  note: fr ? "Des familles d’outils, pas des marques : chacune a ses exceptions." : "Families of tools, not brands: each has its exceptions.",
+  title: fr ? "Un seul canvas, au lieu de trois outils." : "One canvas, instead of three tools.",
+  dek: fr
+    ? "Miro pour le tableau, Notion pour les docs, ChatGPT ou Claude pour l’IA : voici ce que chacun fait, point par point."
+    : "Miro for the board, Notion for the docs, ChatGPT or Claude for the AI: here is what each one does, point by point.",
+  first: fr ? "Fonctionnalité" : "Feature",
+  note: fr
+    ? `D’après la documentation publique de chaque outil, en ${COMPARED_ON.fr}. Certaines fonctions dépendent de l’offre choisie.`
+    : `Based on each tool’s public documentation, as of ${COMPARED_ON.en}. Some features depend on the plan.`,
 };
 ---
 
-<section class="block" aria-labelledby="cmp-title">
+<section id="compare" class="k-block cmp-sec" aria-labelledby="cmp-title">
   <div class="cmp-head">
-    <div class="head" style="margin:0">
-      <span class="tag"><Icon name="lucide:scale" />{t.tag}</span>
-      <h2 id="cmp-title" class="h-sec" style="font-size:20px;font-weight:500">{t.title}</h2>
+    <div class="k-head" style="margin:0">
+      <span class="k-tag"><Icon name="lucide:scale" />{t.tag}</span>
+      <h2 id="cmp-title" class="k-title">{t.title}</h2>
+      <p class="k-dek">{t.dek}</p>
     </div>
     <ul class="legend">
       {(["Y", "P", "N"] as Mark[]).map((m) => <li><span class={`mk mk--${m}`}><Icon name={icon[m]} /></span>{legend[m]}</li>)}
     </ul>
   </div>
 
-  <div class="scroller" tabindex="0" role="region" aria-labelledby="cmp-title">
+  <div class="scroller node" tabindex="0" role="region" aria-labelledby="cmp-title">
     <table class="cmp">
       <thead>
         <tr>
@@ -80,21 +96,27 @@ const t = {
         </tr>
       </thead>
       <tbody>
-        {rows.map(([label, marks, hint]) => (
+        {rows.map(([label, cells]) => (
           <tr>
             <th scope="row" class="c0">{label}</th>
-            {marks.map((m, i) => (
-              <td class:list={[i === 0 && "c1"]}>
-                <span class={`mk mk--${m}`} title={legend[m]}><Icon name={icon[m]} /><span class="sr-only">{legend[m]}</span></span>
-                {i === 0 && hint && <span class="hint">{hint}</span>}
-              </td>
-            ))}
+            {cells.map((c, i) => {
+              const [m, hint] = cell(c);
+              return (
+                <td class:list={[i === 0 && "c1"]}>
+                  <span class="val">
+                    <span class={`mk mk--${m}`}><Icon name={icon[m]} /></span>
+                    <span class="sr-only">{legend[m]}</span>
+                    {hint && <span class="hint">{hint}</span>}
+                  </span>
+                </td>
+              );
+            })}
           </tr>
         ))}
       </tbody>
     </table>
   </div>
-  <p class="fine" style="margin-top:14px">{t.note}</p>
+  <p class="k-fine cmp-note">{t.note}</p>
 </section>
 
 <style>
@@ -120,126 +142,134 @@ const t = {
     align-items: center;
     gap: 6px;
     padding: 4px 10px 4px 5px;
+    border: 1px solid var(--color-rule);
     border-radius: 999px;
-    background: var(--color-paper-2);
-    font-size: 12px;
+    background: var(--color-paper-3);
+    font-size: 13px;
     color: var(--color-ink-2);
   }
 
-  /* Positioned, so the visually-hidden labels in the cells stay inside it
+  /* Positioned, so the visually-hidden labels stay inside the scroller
      instead of widening the page on phones. */
   .scroller {
     position: relative;
     overflow-x: auto;
-    border-radius: 16px;
+    padding: 6px;
   }
 
   .cmp {
     width: 100%;
-    min-width: 720px;
+    min-width: 760px;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 
   .cmp th,
   .cmp td {
-    padding: 13px 14px;
+    padding: 12px 14px;
     text-align: left;
     vertical-align: middle;
     font-weight: 400;
-    background: #fff;
+    background: var(--color-paper-3);
   }
 
   .cmp thead th {
-    padding-top: 16px;
-    padding-bottom: 12px;
-    font-size: 12.5px;
-    font-weight: 500;
+    padding-top: 14px;
+    font-weight: 800;
     color: var(--color-ink);
     white-space: nowrap;
   }
 
   .cmp thead small {
     display: block;
-    margin-top: 2px;
-    font-size: 11px;
+    margin-top: 1px;
+    font-size: 12px;
     font-weight: 400;
-    color: var(--color-ink-2);
+    color: var(--color-muted);
   }
 
   .cmp tbody tr:nth-child(odd) > * {
-    background: #fafaf9;
+    background: var(--color-paper);
   }
 
   .cmp .c0 {
     position: sticky;
     left: 0;
     z-index: 2;
-    width: 260px;
-    color: var(--color-ink-2);
+    width: 280px;
+    color: var(--color-ink);
+    font-weight: 600;
   }
 
   .cmp thead .c0 {
     font-weight: 400;
-    color: var(--color-ink-2);
+    color: var(--color-muted);
   }
 
   .cmp .c1 {
-    background: #eef1f8 !important;
+    background: color-mix(in oklab, var(--color-accent) 9%, white) !important;
   }
 
   .cmp thead .c1 {
-    border-radius: 14px 14px 0 0;
+    border-radius: 10px 10px 0 0;
+    color: var(--color-accent);
   }
 
   .cmp tbody tr:last-child .c1 {
-    border-radius: 0 0 14px 14px;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .val {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .mk {
     display: inline-grid;
+    flex: none;
     place-items: center;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     border-radius: 999px;
-    vertical-align: middle;
   }
 
   .mk :global(svg) {
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
     stroke-width: 2.6;
   }
 
   .mk--Y {
-    background: #dff1e5;
-    color: #167a3e;
+    background: #dcfce7;
+    color: #15803d;
   }
 
   .mk--P {
-    background: #f9eed6;
-    color: #9a6200;
+    background: #fef3c7;
+    color: #b45309;
   }
 
   .mk--N {
-    background: #f6e4e1;
-    color: #b23a28;
+    background: #fee2e2;
+    color: #b91c1c;
   }
 
   .hint {
-    margin-left: 8px;
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--color-ink-2);
+    white-space: nowrap;
+  }
+
+  .cmp-note {
+    margin-top: 14px;
   }
 
   @media (max-width: 40rem) {
     .cmp .c0 {
       width: 170px;
       min-width: 170px;
-    }
-    .cmp {
-      font-size: 12px;
     }
   }
 </style>

@@ -10,7 +10,8 @@ const lang = getLang(Astro.currentLocale);
 const fr = lang === "fr";
 
 const copy = {
-  title: fr ? "Le canvas calme pour vos projets." : "The calm canvas for your projects.",
+  title: fr ? "Tout votre projet sur un canvas." : "Your whole project on one canvas.",
+  accent: fr ? "Avec ou sans IA." : "With or without AI.",
   body: fr
     ? "Gratuit pendant la bêta, toutes les fonctionnalités incluses, et vos données exportables à tout moment."
     : "Free during the beta, every feature included, and your data exportable at any time.",
@@ -25,93 +26,101 @@ const credits = Object.values(PAINTINGS)
   .join(" · ");
 
 /*
- * The last word, as a two-part card: a painting holding the mark on the
- * left, the sentence and the two ways in on the right.
+ * The last word, as a bento: a painting holding the mark on the left, the
+ * promise and the two ways in on the right (the same pair as the hero).
+ * The footer below continues the bento as its own card.
  */
 ---
 
-<section class="block closing" aria-labelledby="closing-title">
+<section class="k-block closing" aria-labelledby="closing-title">
   <div class="close">
-    <div class="pcard close__art">
+    <div class="k-pcard close__art">
       <Paint name="poppies" at="30% 70%" sizes="(min-width: 60rem) 600px, 100vw" />
       <span class="close__mark"><Logo markOnly /></span>
     </div>
     <div class="close__txt">
-      <h2 id="closing-title" class="h-sec">{copy.title}</h2>
+      <h2 id="closing-title" class="k-title">
+        {copy.title} <span class="close__accent">{copy.accent}</span>
+      </h2>
       <p class="close__body">{copy.body}</p>
       <div class="close__actions">
-        <a href={APP_SIGNUP_URL} class="btn btn--lg" rel="noopener noreferrer"><Icon name="lucide:layout-grid" />{copy.cta}</a>
-        <a href={PUBLIC_CANVAS_URL} class="btn btn--lg btn--inverse" rel="noopener noreferrer">{copy.second}</a>
+        <a href={APP_SIGNUP_URL} class="btn" rel="noopener noreferrer">{copy.cta}</a>
+        <a href={PUBLIC_CANVAS_URL} class="node link-node" rel="noopener noreferrer">
+          <Icon name="lucide:layout-grid" />{copy.second}<Icon name="lucide:arrow-up-right" />
+        </a>
       </div>
-      <a class="more" href={localizePath("/manifesto", lang)}>{copy.manifesto}<Icon name="lucide:arrow-right" /></a>
+      <a class="k-more" href={localizePath("/manifesto", lang)}>{copy.manifesto}<Icon name="lucide:arrow-right" /></a>
     </div>
   </div>
-  <p class="fine close__credits"><span>{copy.credits} :</span> {credits}.</p>
+  <p class="k-fine close__credits">{copy.credits}{fr ? " : " : ": "}{credits}.</p>
 </section>
 
 <style>
   .closing {
-    padding-bottom: 24px;
+    padding-bottom: 16px;
   }
 
   .close {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 16px;
-    padding: 14px;
-    border-radius: 28px;
-    background: var(--color-paper-2);
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--color-rule);
+    border-radius: calc(var(--k-r) + 8px);
+    background: var(--color-paper-3);
   }
 
   .close__art {
     display: grid;
     place-items: center;
-    min-height: 380px;
+    min-height: 400px;
   }
 
   .close__mark {
     display: grid;
     place-items: center;
-    width: 96px;
-    height: 96px;
-    border-radius: 26px;
-    background: rgb(255 255 255 / 0.9);
-    color: #475569;
-    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.35);
-    backdrop-filter: blur(10px);
+    width: 104px;
+    height: 104px;
+    border-radius: 28px;
+    background: rgb(255 255 255 / 0.92);
+    box-shadow: 0 24px 48px -16px rgb(15 23 42 / 0.4);
   }
 
   .close__mark :global(svg) {
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 64px;
   }
 
   .close__txt {
     display: grid;
     align-content: center;
     justify-items: start;
-    gap: 16px;
+    gap: 18px;
     padding: 40px 40px 40px 32px;
   }
 
+  .close__accent {
+    color: var(--color-accent);
+  }
+
   .close__body {
-    max-width: 400px;
+    max-width: 420px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--text-lead);
     color: var(--color-ink-2);
   }
 
   .close__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 8px 0 4px;
+    gap: 10px;
+    margin: 4px 0;
   }
 
   .close__credits {
-    margin-top: 20px;
-    color: var(--color-muted);
-    font-size: 11.5px;
+    margin-top: 14px;
+    padding-inline: 4px;
+    font-size: 12px;
   }
 
   @media (max-width: 52rem) {
