@@ -6,10 +6,6 @@ import Depth from "@/components/home/Depth.astro";
 import AiModes from "@/components/home/AiModes.astro";
 import UseCases from "@/components/home/UseCases.astro";
 import Pricing from "@/components/home/Pricing.astro";
-import Features from "@/components/home2/Features.astro";
-import Compare from "@/components/home2/Compare.astro";
-import Closing from "@/components/home2/Closing.astro";
-import "@/styles/home.css";
 
 // The landing page (V1), in the order of the brief ("Site vitrine V1 :
 // premier jet" on the Go To Market canvas): the promise and the
@@ -21,14 +17,9 @@ import "@/styles/home.css";
 // One button for the whole page, "Open a canvas" (hero and pricing band).
 // Everything else is a link.
 //
-// Anchors: #why, #compare, #use-cases and #pricing are the four ids
+// Anchors: #why, #use-cases and #pricing are the three ids
 // src/data/nav.ts points at (in both languages: anchors are never
 // translated). Moving or renaming a section here means updating that file.
-//
-// Kept from the V2 exploration (src/components/home2, src/styles/home.css):
-// the features rail of painted cards, the comparison with Miro, Notion and
-// ChatGPT / Claude (#compare), and the closing bento above the footer bento.
-// The paintings are public-domain works in src/assets/paint.
 //
 // The previous page's sections are still in src/components/sections,
 // unplugged.
@@ -37,11 +28,8 @@ import "@/styles/home.css";
 <Layout canvas>
   <Hero />
   <Depth />
-  <Features />
   <AiModes />
   <Bet />
-  <Compare />
   <UseCases />
   <Pricing />
-  <Closing />
 </Layout>

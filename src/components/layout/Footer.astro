@@ -1,7 +1,7 @@
 ---
 import Logo from "@/components/ui/Logo.astro";
 import { getNav } from "@/data/nav";
-import { SITE_NAME, TAGLINE } from "@/lib/constants";
+import { SITE_NAME } from "@/lib/constants";
 import { getLang, languages, langs, translatePath, useTranslations } from "@/i18n";
 
 const lang = getLang(Astro.currentLocale);
@@ -16,10 +16,9 @@ const languageLinks = langs.map((l) => ({
 const year = new Date().getFullYear();
 
 /*
- * A rounded grey card at the foot of every page: the mark and the tagline,
- * three columns of links, the product-updates form (its ids are how
- * wishlist-form.ts finds it). Under the card, one line: the copyright and
- * the languages.
+ * Index columns, because the site has a real sitemap (thirteen links over
+ * three groups), under the tagline set large as the footer's one line. The
+ * product-updates form keeps its ids: wishlist-form.ts finds it by them.
  */
 const groups = [
   { title: t("footer.product"), links: footerProductLinks },
@@ -29,166 +28,191 @@ const groups = [
 ---
 
 <footer class="foot">
-  <div class="foot__card">
-    <div class="foot__brand">
+  <div class="wrap">
+    <div class="foot__top">
       <Logo iconClass="h-7 w-7 text-foreground" textClass="text-lg" />
-      <p>{TAGLINE[lang]}</p>
     </div>
 
-    {
-      groups.map((group) => (
-        <nav class="foot__group" aria-label={group.title}>
-          <h2>{group.title}</h2>
-          <ul>
-            {group.links.map((link) => (
-              <li>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ))
-    }
-
-    <div class="foot__updates">
-      <h2>{t("footer.updates.title")}</h2>
-      <p>{t("footer.updates.body")}</p>
-      <form
-        id="wishlist-form"
-        class="foot__form"
-        novalidate
-        data-msg-sending={t("footer.updates.sending")}
-        data-msg-already={t("footer.updates.already")}
-        data-msg-success={t("footer.updates.success")}
-        data-msg-error={t("footer.updates.error")}
-      >
-        <label for="wishlist-email" class="sr-only">{t("footer.updates.email")}</label>
-        <input
-          id="wishlist-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          required
-          placeholder={t("footer.updates.placeholder")}
-        />
-        <button type="submit" class="btn btn--sm">{t("footer.updates.submit")}</button>
-      </form>
-      <p id="wishlist-form-message" class="foot__status" role="status" aria-live="polite"></p>
-    </div>
-  </div>
-
-  <div class="foot__legal">
-    <p>&copy; {year} {SITE_NAME}. {t("footer.rights")}</p>
-    <nav class="foot__langs" aria-label={t("footer.language")}>
+    <div class="foot__grid">
       {
-        languageLinks.map((link) => (
-          <a href={link.href} hreflang={link.lang} lang={link.lang} aria-current={link.lang === lang ? "true" : undefined}>
-            {link.label}
-          </a>
+        groups.map((group) => (
+          <nav class="foot__group" aria-label={group.title}>
+            <h2>{group.title}</h2>
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         ))
       }
-    </nav>
+
+      <div class="foot__updates">
+        <h2>{t("footer.updates.title")}</h2>
+        <p>{t("footer.updates.body")}</p>
+        <form
+          id="wishlist-form"
+          class="foot__form"
+          novalidate
+          data-msg-sending={t("footer.updates.sending")}
+          data-msg-already={t("footer.updates.already")}
+          data-msg-success={t("footer.updates.success")}
+          data-msg-error={t("footer.updates.error")}
+        >
+          <label for="wishlist-email" class="sr-only">{t("footer.updates.email")}</label>
+          <input
+            id="wishlist-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder={t("footer.updates.placeholder")}
+          />
+          <button type="submit" class="btn btn--sm">{t("footer.updates.submit")}</button>
+        </form>
+        <p id="wishlist-form-message" class="foot__status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="foot__legal">
+      <p>&copy; {year} {SITE_NAME}. {t("footer.rights")}</p>
+      <nav class="foot__langs" aria-label={t("footer.language")}>
+        {
+          languageLinks.map((link) => (
+            <a
+              href={link.href}
+              hreflang={link.lang}
+              lang={link.lang}
+              aria-current={link.lang === lang ? "true" : undefined}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
   </div>
 </footer>
 
 <style>
+  /* A plain grey ground, without the canvas dots: the page has ended. */
   .foot {
-    --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
-    padding: 24px var(--edge) 0;
-    font-size: var(--text-sm);
+    padding-top: var(--space-3xl);
+    border-top: var(--rule-hair) solid #e2e8f0;
+    background: #f1f5f9;
   }
 
-  .foot__card {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
-    padding: 32px;
-    border: 1px solid var(--color-rule);
-    border-radius: 28px;
-    background: var(--color-paper-3);
+  .foot__top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding-bottom: var(--space-2xl);
   }
 
-  .foot__brand,
-  .foot__updates {
-    grid-column: 1 / -1;
-  }
-
-  .foot__brand p {
-    max-width: 26ch;
-    margin: 12px 0 0;
-    color: var(--color-ink-2);
-  }
-
-  .foot h2 {
-    margin: 0 0 10px;
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: 0;
+  .foot__line {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-display-s);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-display);
     color: var(--color-ink);
   }
 
-  .foot ul {
+  .foot__grid {
     display: grid;
-    gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--gap-columns);
+    padding-block: var(--space-xl) var(--space-2xl);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .foot h2 {
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  .foot ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .foot li a,
-  .foot__langs a {
-    color: var(--color-ink-2);
-    transition: color 0.3s var(--ease-out);
-  }
+  .foot__langs a,
 
   .foot li a:hover,
   .foot__langs a:hover,
-  .foot__langs a[aria-current] {
-    color: var(--color-ink);
+
+  .foot li a:active,
+  .foot__langs a:active,
+
+  .foot li a:focus-visible,
+  .foot__langs a:focus-visible,
+
+  .foot__updates {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
   }
 
   .foot__updates > p {
-    max-width: 34ch;
-    margin: 0 0 12px;
+    max-width: 32ch;
+    font-size: var(--text-sm);
     color: var(--color-ink-2);
   }
 
   .foot__form {
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
     max-width: 24rem;
   }
 
   .foot__form input {
-    flex: 1 1 10rem;
+    flex: 1 1 12rem;
     min-width: 0;
-    height: 40px;
-    padding-inline: 16px;
-    border: 1px solid var(--color-rule-2);
+    min-height: 40px;
+    padding-inline: var(--space-sm);
+    border: 1px solid var(--color-muted);
     border-radius: var(--radius-inner);
     background: var(--color-paper-3);
     color: var(--color-ink);
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
   }
 
   .foot__form input::placeholder {
     color: var(--color-muted);
   }
 
+  .foot__form input:hover {
+    border-color: var(--color-ink);
+  }
+
   .foot__form input:focus-visible {
     outline: 2px solid var(--color-focus);
-    outline-offset: 1px;
+    outline-offset: -2px;
   }
 
   .foot__form input[aria-invalid="true"] {
     border-color: var(--color-error);
   }
 
+  .foot__form input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
   .foot__status {
     min-height: 1lh;
-    margin: 8px 0 0;
-    font-size: 12px;
+    font-size: var(--text-sm);
     color: var(--color-ink-2);
   }
 
@@ -197,28 +221,37 @@ const groups = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 24px;
-    padding: 18px 8px 28px;
-    font-size: 12.5px;
-    color: var(--color-ink-2);
+    gap: var(--space-sm) var(--space-lg);
+    padding-block: var(--space-lg);
+    border-top: var(--rule-hair) solid var(--color-rule);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
   }
 
-  .foot__legal p {
-    margin: 0;
-  }
 
   .foot__langs {
     display: flex;
-    gap: 16px;
+    gap: var(--space-md);
   }
 
+  .foot__langs a[aria-current] {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-accent);
+  }
+
+
   @media (min-width: 60rem) {
-    .foot__card {
-      grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 2fr)) minmax(0, 4fr);
+    .foot__grid {
+      grid-template-columns: repeat(3, minmax(0, 2fr)) minmax(0, 4fr);
     }
-    .foot__brand,
+
     .foot__updates {
       grid-column: auto;
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .foot li a,
+    .foot__langs a,
   }
 </style>
