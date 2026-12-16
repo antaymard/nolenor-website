@@ -1,0 +1,40 @@
+name: CI
+
+# Runs on every pull request and on every push to main. Deployment is not
+# done here: Cloudflare Workers Builds deploys main to production and uploads
+# a preview version (no production change) for every other branch.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Typecheck, build, smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck (astro check)
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Smoke test the built site
+        run: npm run test:dist
