@@ -52,8 +52,11 @@ export function localizePath(href: string, lang: Lang): string {
 }
 
 // The same page in another language, for the switcher and hreflang links.
+// The 404 page has no counterpart URL: its switch leads to the home page.
 export function translatePath(pathname: string, lang: Lang): string {
-  return localizePath(stripLang(pathname), lang);
+  const path = stripLang(pathname);
+  if (/^\/404(\.html|\/)?$/.test(path)) return localizePath("/", lang);
+  return localizePath(path, lang);
 }
 
 // Interface strings shared across components.

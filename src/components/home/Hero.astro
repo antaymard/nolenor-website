@@ -78,7 +78,7 @@ const copy = { en, fr }[lang];
       svg.innerHTML = "";
       if (!window.matchMedia("(min-width: 60rem)").matches) return;
       const o = hero.getBoundingClientRect();
-      const r = (el: Element) => {
+      const r = (el: { getBoundingClientRect(): DOMRect }) => {
         const b = el.getBoundingClientRect();
         return { l: b.left - o.left, t: b.top - o.top, r: b.right - o.left, b: b.bottom - o.top };
       };
